@@ -5,6 +5,63 @@ namespace Akeldov.Math.Hexes.Tests.Pathfinding;
 
 public class HexTransferCostMapExtensionsTests
 {
+    [TestCase(5.5f, false)]
+    [TestCase(6f, true)]
+    public void GetReachableArea_FindsAffordableDetour(float budget, bool reachesFarHex)
+    {
+        var topology = new HexMapTopology(3, 2, Layout.OddR);
+        var costs = new HexTransferCostMap(
+            new HexMap<float>(topology, new[] { 1f, 1f, 1f, 0f, 2f, 1f }),
+            new HexMap<float>(topology, new[] { 100f, 100f, 1f, 1f, 1f, float.PositiveInfinity }));
+
+        BoolHexMap area = costs.GetReachableArea(VectorXYInt.Zero, budget);
+
+        Assert.That(area.Topology, Is.EqualTo(topology));
+        Assert.That(Enumerable.Range(0, topology.Count).Select(i => area[i]),
+            Is.EqualTo(new[] { true, false, reachesFarHex, true, true, false }));
+    }
+
+    [TestCase(0f)]
+    [TestCase(float.PositiveInfinity)]
+    public void GetReachableArea_TraversesFreeStepsAndStopsAtImpassableExit(float budget)
+    {
+        var topology = new HexMapTopology(4, 1, Layout.EvenQ);
+        var costs = new HexTransferCostMap(
+            new HexMap<float>(topology, new[] { 0f, 0f, float.PositiveInfinity, 0f }),
+            new HexMap<float>(topology, new[] { float.PositiveInfinity, 0f, 0f, 0f }));
+
+        BoolHexMap area = costs.GetReachableArea(VectorXYInt.Zero, budget);
+
+        Assert.That(Enumerable.Range(0, topology.Count).Select(i => area[i]),
+            Is.EqualTo(new[] { true, true, true, false }));
+    }
+
+    [TestCase(float.NaN)]
+    [TestCase(-1f)]
+    [TestCase(float.NegativeInfinity)]
+    public void GetReachableArea_RejectsInvalidBudget(float budget)
+    {
+        var map = new HexMap<float>(new HexMapTopology(1, 1, Layout.OddQ));
+        var costs = new HexTransferCostMap(map, map);
+
+        Assert.That(Assert.Throws<ArgumentOutOfRangeException>(() =>
+            costs.GetReachableArea(VectorXYInt.Zero, budget))!.ParamName, Is.EqualTo("budget"));
+    }
+
+    [Test]
+    public void GetReachableArea_ValidatesStartAndCostsAcrossTheMap()
+    {
+        var topology = new HexMapTopology(2, 1, Layout.EvenR);
+        var costs = new HexTransferCostMap(new HexMap<float>(topology),
+            new HexMap<float>(topology, new[] { 0f, float.NaN }));
+
+        Assert.That(Assert.Throws<ArgumentNullException>(() =>
+            HexTransferCostMapExtensions.GetReachableArea(null!, VectorXYInt.Zero, 0f))!.ParamName, Is.EqualTo("costs"));
+        Assert.That(Assert.Throws<ArgumentOutOfRangeException>(() =>
+            costs.GetReachableArea(new VectorXYInt(2, 0), 0f))!.ParamName, Is.EqualTo("start"));
+        Assert.Throws<InvalidOperationException>(() => costs.GetReachableArea(VectorXYInt.Zero, 0f));
+    }
+
     [Test]
     public void FindShortestPath_BetweenNonAdjacentHexes_ReturnsPathAndTotalCost()
     {

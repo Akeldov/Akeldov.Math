@@ -35,9 +35,7 @@ namespace Akeldov.Math.Hexes.Pathfinding
         /// <exception cref="InvalidOperationException">
         /// Thrown when an entry or exit cost is negative, <see cref="float.NaN"/>, or negative infinity.
         /// </exception>
-#pragma warning disable MA0051 // Method is too long
         public static HexPath? FindShortestPath(
-#pragma warning restore MA0051 // Method is too long
             this HexTransferCostMap costs,
             VectorXYInt from,
             VectorXYInt to)
@@ -54,7 +52,70 @@ namespace Akeldov.Math.Hexes.Pathfinding
                 to.Y < 0 || to.Y >= topology.Resolution.Y)
                 throw new ArgumentOutOfRangeException(nameof(to), to, "Destination hex index must lie within the map topology.");
 
-            for (int index = 0; index < topology.Count; index++)
+            ValidateTransferCosts(costs);
+            if (from == to)
+                return new HexPath(new[] { from }, 0f);
+
+            int width = topology.Resolution.X;
+            int sourceIndex = from.Y * width + from.X;
+            int destinationIndex = to.Y * width + to.X;
+            var previous = new int[topology.Count];
+            previous[sourceIndex] = -1;
+            float[] distances = FindMinimumCosts(costs, sourceIndex, float.PositiveInfinity, destinationIndex, previous);
+            if (float.IsPositiveInfinity(distances[destinationIndex]))
+                return null;
+
+            int pathLength = 1;
+            for (int index = destinationIndex; index != sourceIndex; index = previous[index])
+                pathLength++;
+
+            var path = new VectorXYInt[pathLength];
+            int pathIndex = pathLength - 1;
+            for (int index = destinationIndex; index >= 0; index = previous[index])
+                path[pathIndex--] = new VectorXYInt(index % width, index / width);
+
+            return new HexPath(path, distances[destinationIndex]);
+        }
+
+        /// <summary>Finds all hexes reachable from the start within the given transfer-cost budget.</summary>
+        /// <param name="costs">The transfer costs used for each edge-adjacent step.</param>
+        /// <param name="start">The starting hex, included at zero cost.</param>
+        /// <param name="budget">Inclusive maximum total cost. Positive infinity allows every finite-cost route.</param>
+        /// <returns>A new, mutable Boolean map owned by the caller, with the same topology as the cost map.
+        /// Each true cell has a finite-cost path from the start whose total cost is at most the budget.</returns>
+        /// <remarks>Each step adds the exit cost of the current hex and the entry cost of its neighbor.
+        /// A positive-infinite entry or exit cost blocks that step. Zero-cost steps are allowed even
+        /// when the budget has been exhausted.</remarks>
+        /// <exception cref="ArgumentNullException"><paramref name="costs"/> is null.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="start"/> lies outside the map,
+        /// or <paramref name="budget"/> is negative or NaN.</exception>
+        /// <exception cref="InvalidOperationException">An entry or exit cost is negative or NaN.</exception>
+        public static BoolHexMap GetReachableArea(this HexTransferCostMap costs, VectorXYInt start, float budget)
+        {
+            if (costs == null)
+                throw new ArgumentNullException(nameof(costs));
+
+            HexMapTopology topology = costs.Topology;
+            if (start.X < 0 || start.X >= topology.Resolution.X ||
+                start.Y < 0 || start.Y >= topology.Resolution.Y)
+                throw new ArgumentOutOfRangeException(nameof(start), start, "Starting hex index must lie within the map topology.");
+
+            if (float.IsNaN(budget) || budget < 0f)
+                throw new ArgumentOutOfRangeException(nameof(budget), budget, "Budget must be non-negative and not NaN.");
+
+            ValidateTransferCosts(costs);
+            int sourceIndex = start.Y * topology.Resolution.X + start.X;
+            float[] distances = FindMinimumCosts(costs, sourceIndex, budget, destinationIndex: null, previous: null);
+            var reachable = new bool[topology.Count];
+            for (int index = 0; index < reachable.Length; index++)
+                reachable[index] = !float.IsPositiveInfinity(distances[index]);
+
+            return new BoolHexMap(topology, reachable);
+        }
+
+        private static void ValidateTransferCosts(HexTransferCostMap costs)
+        {
+            for (int index = 0; index < costs.Topology.Count; index++)
             {
                 float exitCost = costs.ExitCosts[index];
                 if (float.IsNaN(exitCost) || exitCost < 0f)
@@ -64,22 +125,15 @@ namespace Akeldov.Math.Hexes.Pathfinding
                 if (float.IsNaN(entryCost) || entryCost < 0f)
                     throw new InvalidOperationException($"Entry cost at flat index {index} must be non-negative and not NaN.");
             }
+        }
 
-            if (from == to)
-                return new HexPath(new[] { from }, 0f);
-
+        private static float[] FindMinimumCosts(
+            HexTransferCostMap costs, int sourceIndex, float budget, int? destinationIndex, int[]? previous)
+        {
+            HexMapTopology topology = costs.Topology;
             int width = topology.Resolution.X;
-            int sourceIndex = from.Y * width + from.X;
-            int destinationIndex = to.Y * width + to.X;
             var distances = new float[topology.Count];
-            var previous = new int[topology.Count];
-
-            for (int index = 0; index < topology.Count; index++)
-            {
-                distances[index] = float.PositiveInfinity;
-                previous[index] = -1;
-            }
-
+            Array.Fill(distances, float.PositiveInfinity);
             distances[sourceIndex] = 0f;
             var queue = new MinPriorityQueue();
             queue.Enqueue(sourceIndex, 0f);
@@ -107,32 +161,17 @@ namespace Akeldov.Math.Hexes.Pathfinding
 
                     float candidateCost = current.Cost + stepCost;
                     int adjacentIndex = adjacent.Y * width + adjacent.X;
-                    if (candidateCost >= distances[adjacentIndex])
+                    if (candidateCost > budget || candidateCost >= distances[adjacentIndex])
                         continue;
 
                     distances[adjacentIndex] = candidateCost;
-                    previous[adjacentIndex] = current.Index;
+                    if (previous != null)
+                        previous[adjacentIndex] = current.Index;
                     queue.Enqueue(adjacentIndex, candidateCost);
                 }
             }
 
-            if (float.IsPositiveInfinity(distances[destinationIndex]))
-                return null;
-
-            int pathLength = 1;
-            for (int index = destinationIndex; index != sourceIndex; index = previous[index])
-                pathLength++;
-
-            var path = new VectorXYInt[pathLength];
-            int pathIndex = pathLength - 1;
-            for (int index = destinationIndex; index >= 0; index = previous[index])
-            {
-                path[pathIndex--] = new VectorXYInt(index % width, index / width);
-                if (index == sourceIndex)
-                    break;
-            }
-
-            return new HexPath(path, distances[destinationIndex]);
+            return distances;
         }
 
         [StructLayout(LayoutKind.Sequential)]

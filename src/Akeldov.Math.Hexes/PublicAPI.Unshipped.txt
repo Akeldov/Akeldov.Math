@@ -1,1 +1,2 @@
 #nullable enable
+static Akeldov.Math.Hexes.Pathfinding.HexTransferCostMapExtensions.GetReachableArea(this Akeldov.Math.Hexes.Pathfinding.HexTransferCostMap! costs, Akeldov.Math.Spatial2D.VectorXYInt start, float budget) -> Akeldov.Math.Hexes.BoolHexMap!

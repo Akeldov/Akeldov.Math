@@ -45,6 +45,7 @@ The library is organized around practical hex-grid workflows.
 ### Pathfinding and Partitioning
 
 - Weighted shortest-path search using separate cell entry and exit costs.
+- `costs.GetReachableArea(start, budget: 6)` returns a Boolean mask of all hexes reachable within the movement budget.
 - Impassable cells represented by positive-infinity transfer costs.
 - Generic full and partial partition maps with mutable cell identifiers and read-only cell groups.
 - `PartitionByVoronoi`: weighted Voronoi partitioning with relaxation, participation and region masks, empty-cell handling, and exclave reassignment.
