@@ -5,6 +5,51 @@ namespace Akeldov.Math.Hexes.Tests.Pathfinding;
 
 public class HexTransferCostMapExtensionsTests
 {
+    [Test]
+    public void SingleMapReachableArea_ChargesTheSelectedEndOfEachStep()
+    {
+        var topology = new HexMapTopology(5, 1, Layout.OddR);
+        IHexMap<float> costs = new HexMap<float>(topology, new[] { 5f, 1f, 0f, float.PositiveInfinity, 1f });
+
+        BoolHexMap byEntry = costs.GetReachableAreaByEntryCost(VectorXYInt.Zero, budget: 1);
+        BoolHexMap byExit = costs.GetReachableAreaByExitCost(VectorXYInt.Zero, budget: 1);
+        BoolHexMap byExitAtSix = costs.GetReachableAreaByExitCost(VectorXYInt.Zero, budget: 6);
+
+        var indexes = Enumerable.Range(0, topology.Count);
+        Assert.That(indexes.Select(i => byEntry[i]), Is.EqualTo(new[] { true, true, true, false, false }));
+        Assert.That(indexes.Select(i => byExit[i]), Is.EqualTo(new[] { true, false, false, false, false }));
+        Assert.That(indexes.Select(i => byExitAtSix[i]), Is.EqualTo(new[] { true, true, true, true, false }));
+    }
+
+    [Test]
+    public void SingleMapReachableArea_InfiniteStartCostOnlyBlocksDepartureInExitMode()
+    {
+        var topology = new HexMapTopology(2, 1, Layout.EvenQ);
+        var costs = new HexMap<float>(topology, new[] { float.PositiveInfinity, 0f });
+
+        BoolHexMap byEntry = costs.GetReachableAreaByEntryCost(VectorXYInt.Zero, budget: 0);
+        BoolHexMap byExit = costs.GetReachableAreaByExitCost(VectorXYInt.Zero, float.PositiveInfinity);
+
+        Assert.That(byEntry[0] && byEntry[1], Is.True);
+        Assert.That(byExit[0], Is.True);
+        Assert.That(byExit[1], Is.False);
+    }
+
+    [Test]
+    public void SingleMapReachableArea_RejectsMissingMapAndInvalidCellCosts()
+    {
+        IHexMap<float> missing = null!;
+        Assert.That(Assert.Throws<ArgumentNullException>(() =>
+            missing.GetReachableAreaByEntryCost(VectorXYInt.Zero, 0f))!.ParamName, Is.EqualTo("entryCosts"));
+        Assert.That(Assert.Throws<ArgumentNullException>(() =>
+            missing.GetReachableAreaByExitCost(VectorXYInt.Zero, 0f))!.ParamName, Is.EqualTo("exitCosts"));
+
+        var topology = new HexMapTopology(2, 1, Layout.EvenR);
+        var costs = new HexMap<float>(topology, new[] { 1f, -1f });
+        Assert.Throws<InvalidOperationException>(() => costs.GetReachableAreaByEntryCost(VectorXYInt.Zero, 0f));
+        Assert.Throws<InvalidOperationException>(() => costs.GetReachableAreaByExitCost(VectorXYInt.Zero, 0f));
+    }
+
     [TestCase(5.5f, false)]
     [TestCase(6f, true)]
     public void GetReachableArea_FindsAffordableDetour(float budget, bool reachesFarHex)

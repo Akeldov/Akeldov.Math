@@ -7,7 +7,7 @@ using System.Runtime.InteropServices;
 namespace Akeldov.Math.Hexes.Pathfinding
 {
     /// <summary>
-    /// Provides pathfinding operations over <see cref="HexTransferCostMap"/>.
+    /// Provides pathfinding operations over hex entry and exit costs.
     /// </summary>
     public static class HexTransferCostMapExtensions
     {
@@ -52,7 +52,7 @@ namespace Akeldov.Math.Hexes.Pathfinding
                 to.Y < 0 || to.Y >= topology.Resolution.Y)
                 throw new ArgumentOutOfRangeException(nameof(to), to, "Destination hex index must lie within the map topology.");
 
-            ValidateTransferCosts(costs);
+            ValidateTransferCosts(topology, costs.ExitCosts, costs.EntryCosts);
             if (from == to)
                 return new HexPath(new[] { from }, 0f);
 
@@ -61,7 +61,8 @@ namespace Akeldov.Math.Hexes.Pathfinding
             int destinationIndex = to.Y * width + to.X;
             var previous = new int[topology.Count];
             previous[sourceIndex] = -1;
-            float[] distances = FindMinimumCosts(costs, sourceIndex, float.PositiveInfinity, destinationIndex, previous);
+            float[] distances = FindMinimumCosts(topology, costs.ExitCosts, costs.EntryCosts, sourceIndex,
+                float.PositiveInfinity, destinationIndex, previous);
             if (float.IsPositiveInfinity(distances[destinationIndex]))
                 return null;
 
@@ -95,7 +96,46 @@ namespace Akeldov.Math.Hexes.Pathfinding
             if (costs == null)
                 throw new ArgumentNullException(nameof(costs));
 
-            HexMapTopology topology = costs.Topology;
+            return GetReachableArea(costs.Topology, costs.ExitCosts, costs.EntryCosts, start, budget);
+        }
+
+        /// <summary>Finds the hexes reachable when each step costs the entry price of its destination.</summary>
+        /// <param name="entryCosts">The cost of entering each hex. Positive infinity blocks entry.</param>
+        /// <param name="start">The starting hex, included at zero cost even when its entry cost is infinite.</param>
+        /// <param name="budget">Inclusive maximum total cost. Positive infinity allows every finite-cost route.</param>
+        /// <returns>A new, mutable Boolean map owned by the caller, with the input topology and reachable hexes marked true.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="entryCosts"/> is null.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="start"/> lies outside the map,
+        /// or <paramref name="budget"/> is negative or NaN.</exception>
+        /// <exception cref="InvalidOperationException">An entry cost is negative or NaN.</exception>
+        public static BoolHexMap GetReachableAreaByEntryCost(this IHexMap<float> entryCosts, VectorXYInt start, float budget)
+        {
+            if (entryCosts == null)
+                throw new ArgumentNullException(nameof(entryCosts));
+
+            return GetReachableArea(entryCosts.Topology, exitCosts: null, entryCosts, start, budget);
+        }
+
+        /// <summary>Finds the hexes reachable when each step costs the exit price of its source.</summary>
+        /// <param name="exitCosts">The cost of leaving each hex. A hex with infinite exit cost can be reached but cannot be left.</param>
+        /// <param name="start">The starting hex, included at zero cost.</param>
+        /// <param name="budget">Inclusive maximum total cost. Positive infinity allows every finite-cost route.</param>
+        /// <returns>A new, mutable Boolean map owned by the caller, with the input topology and reachable hexes marked true.</returns>
+        /// <exception cref="ArgumentNullException"><paramref name="exitCosts"/> is null.</exception>
+        /// <exception cref="ArgumentOutOfRangeException"><paramref name="start"/> lies outside the map,
+        /// or <paramref name="budget"/> is negative or NaN.</exception>
+        /// <exception cref="InvalidOperationException">An exit cost is negative or NaN.</exception>
+        public static BoolHexMap GetReachableAreaByExitCost(this IHexMap<float> exitCosts, VectorXYInt start, float budget)
+        {
+            if (exitCosts == null)
+                throw new ArgumentNullException(nameof(exitCosts));
+
+            return GetReachableArea(exitCosts.Topology, exitCosts, entryCosts: null, start, budget);
+        }
+
+        private static BoolHexMap GetReachableArea(HexMapTopology topology, IHexMap<float>? exitCosts,
+            IHexMap<float>? entryCosts, VectorXYInt start, float budget)
+        {
             if (start.X < 0 || start.X >= topology.Resolution.X ||
                 start.Y < 0 || start.Y >= topology.Resolution.Y)
                 throw new ArgumentOutOfRangeException(nameof(start), start, "Starting hex index must lie within the map topology.");
@@ -103,9 +143,9 @@ namespace Akeldov.Math.Hexes.Pathfinding
             if (float.IsNaN(budget) || budget < 0f)
                 throw new ArgumentOutOfRangeException(nameof(budget), budget, "Budget must be non-negative and not NaN.");
 
-            ValidateTransferCosts(costs);
+            ValidateTransferCosts(topology, exitCosts, entryCosts);
             int sourceIndex = start.Y * topology.Resolution.X + start.X;
-            float[] distances = FindMinimumCosts(costs, sourceIndex, budget, destinationIndex: null, previous: null);
+            float[] distances = FindMinimumCosts(topology, exitCosts, entryCosts, sourceIndex, budget, destinationIndex: null, previous: null);
             var reachable = new bool[topology.Count];
             for (int index = 0; index < reachable.Length; index++)
                 reachable[index] = !float.IsPositiveInfinity(distances[index]);
@@ -113,24 +153,24 @@ namespace Akeldov.Math.Hexes.Pathfinding
             return new BoolHexMap(topology, reachable);
         }
 
-        private static void ValidateTransferCosts(HexTransferCostMap costs)
+        private static void ValidateTransferCosts(HexMapTopology topology, IHexMap<float>? exitCosts, IHexMap<float>? entryCosts)
         {
-            for (int index = 0; index < costs.Topology.Count; index++)
+            for (int index = 0; index < topology.Count; index++)
             {
-                float exitCost = costs.ExitCosts[index];
+                float exitCost = exitCosts?[index] ?? 0f;
                 if (float.IsNaN(exitCost) || exitCost < 0f)
                     throw new InvalidOperationException($"Exit cost at flat index {index} must be non-negative and not NaN.");
 
-                float entryCost = costs.EntryCosts[index];
+                float entryCost = entryCosts?[index] ?? 0f;
                 if (float.IsNaN(entryCost) || entryCost < 0f)
                     throw new InvalidOperationException($"Entry cost at flat index {index} must be non-negative and not NaN.");
             }
         }
 
         private static float[] FindMinimumCosts(
-            HexTransferCostMap costs, int sourceIndex, float budget, int? destinationIndex, int[]? previous)
+            HexMapTopology topology, IHexMap<float>? exitCosts, IHexMap<float>? entryCosts,
+            int sourceIndex, float budget, int? destinationIndex, int[]? previous)
         {
-            HexMapTopology topology = costs.Topology;
             int width = topology.Resolution.X;
             var distances = new float[topology.Count];
             Array.Fill(distances, float.PositiveInfinity);
@@ -148,6 +188,7 @@ namespace Akeldov.Math.Hexes.Pathfinding
                     break;
 
                 var currentHex = new VectorXYInt(current.Index % width, current.Index / width);
+                float exitCost = exitCosts?[current.Index] ?? 0f;
                 for (int directionIndex = 0; directionIndex < 6; directionIndex++)
                 {
                     VectorXYInt adjacent = currentHex.GetAdjacent((SixfoldAngle)directionIndex, topology.Layout);
@@ -155,7 +196,7 @@ namespace Akeldov.Math.Hexes.Pathfinding
                         adjacent.Y < 0 || adjacent.Y >= topology.Resolution.Y)
                         continue;
 
-                    float stepCost = costs.ExitCosts[current.Index] + costs.EntryCosts[adjacent];
+                    float stepCost = exitCost + (entryCosts?[adjacent] ?? 0f);
                     if (float.IsPositiveInfinity(stepCost))
                         continue;
 
