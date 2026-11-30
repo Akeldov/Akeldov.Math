@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RestoreSources>$(MSBuildThisFileDirectory)../../versioned/Hexes/0.10.0/source;$(MSBuildThisFileDirectory)../../versioned/Spatial2D/1.1.0/source</RestoreSources>
+    <RestorePackagesPath>$(MSBuildThisFileDirectory)obj/packages</RestorePackagesPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Akeldov.Math.Hexes" Version="[0.10.0]" />
+  </ItemGroup>
+</Project>

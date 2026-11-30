@@ -13,6 +13,10 @@ The algorithm compares only these centers. It does not cut hexes along a Voronoi
 return vector polygons. If a continuous boundary crosses a cell, the entire cell is still
 assigned to the site nearest to its center under the weighted metric.
 
+![Hex centers and the bisector between A and B](~/assets/hexes/partitioning/center-assignment.svg)
+
+The dashed bisector crosses the highlighted hex. Its center lies on the A side, so the whole hex belongs to A.
+
 This has two important consequences:
 
 - equal topologies with different origins or radii can produce different assignments;
@@ -29,6 +33,10 @@ weightedDistance² = distance(center, site.Position)² / site.Weight²
 
 A larger weight reduces the weighted distance and expands the site's influence. Weight is not an
 additive cost; it scales distance from the site position.
+
+![Assignments for site weights 1:1 and 2:1](~/assets/hexes/partitioning/weighted-sites.svg)
+
+Doubling the weight of A moves the marked center from B to A. The values below each map are squared weighted distances for that center.
 
 Zero and infinite weights have special meanings:
 
@@ -59,6 +67,10 @@ participation and region labels: `null` excludes a hex, while every integer is a
 With region masks, only sites in the same region are eligible; a participating hex without an
 eligible site causes `InvalidOperationException`.
 
+![Voronoi assignments within regions 10 and 20](~/assets/hexes/partitioning/regional-mask.svg)
+
+Hatching marks excluded hexes. The circled center in region 10 is closer to B across the region boundary, but only A is eligible.
+
 `Cells` is a read-only structural result. Each `VoronoiHexPartitionCell` exposes `Id`, `SiteIndex`,
 `Site`, `Center`, and read-only `HexIndexes`. Initial identifiers equal `SiteIndex` and index
 `Cells`. `EmptyCellPolicy.LeaveAsIs` retains empty cells; `Exclude` removes them and compacts
@@ -76,6 +88,10 @@ Masked or weighted assignments can split a cell into several six-connected compo
 the cell's closest hex to its site and grows from retained components in simultaneous layers.
 Each reassigned hex selects an adjacent grown cell by unweighted Euclidean distance to its site;
 ties favor the earlier source site. Excluded hexes and region boundaries are preserved.
+
+![Masked assignments before and after exclave reassignment](~/assets/hexes/partitioning/exclave-reassignment.svg)
+
+A strip of excluded hexes separates part of A from its site. The seven outlined hexes change from A to B after reassignment.
 
 A component unreachable from retained components becomes a new cell after the source cells.
 Its site is the component hex closest to the original site, with the original weight; row-major
@@ -113,6 +129,10 @@ temperature, energy, and connectivity. The default `Preserve` policy requires in
 non-empty cells and prevents fragmentation or disappearance; `None` permits both. A region map
 forbids copies across its boundaries; energy, areas, and connectivity still use the entire map.
 Partial-map nulls never participate. There is no separate participation mask for diffusion.
+
+![Perlin field, initial territories, and diffused territories](~/assets/hexes/partitioning/noise-and-diffusion.svg)
+
+Perlin samples, noise bands, and the same territories after 12 diffusion steps. Counts change from 38, 63, 25 to 38, 62, 26 for IDs 7, 42, 99 respectively.
 
 `SplitDisconnectedCells` creates a new full or partial partition with one cell per six-connected
 component. It assigns new IDs from zero in row-major discovery order, drops empty cells and

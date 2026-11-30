@@ -1,0 +1,89 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='620' height='242' viewBox='0 0 620 242' font-family='Segoe UI, sans-serif' text-anchor='middle' fill='#203a46'>
+<desc>Generated from Akeldov.Math.Hexes 0.10.0 by docfx/examples/SpacePartitioning.</desc>
+<defs><pattern id='null' width='6' height='6' patternUnits='userSpaceOnUse'><rect width='6' height='6' fill='#f1f2f3'/><path d='M-1 1l2 -2M0 6l6 -6M5 7l2 -2' stroke='#a1aab1'/></pattern></defs>
+<rect width='620' height='242' rx='10' fill='#f8fafb'/>
+<text x='155' y='24' font-size='15' font-weight='600'>w(A) = 1     ·     w(B) = 1</text>
+<polygon points='55.32,69 38,79 20.68,69 20.68,49 38,39 55.32,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='89.96,69 72.64,79 55.32,69 55.32,49 72.64,39 89.96,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='124.6,69 107.28,79 89.96,69 89.96,49 107.28,39 124.6,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='159.24,69 141.92,79 124.6,69 124.6,49 141.92,39 159.24,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='193.88,69 176.56,79 159.24,69 159.24,49 176.56,39 193.88,49' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='228.53,69 211.21,79 193.88,69 193.88,49 211.21,39 228.53,49' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='263.17,69 245.85,79 228.53,69 228.53,49 245.85,39 263.17,49' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='72.64,99 55.32,109 38,99 38,79 55.32,69 72.64,79' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='107.28,99 89.96,109 72.64,99 72.64,79 89.96,69 107.28,79' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='141.92,99 124.6,109 107.28,99 107.28,79 124.6,69 141.92,79' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='176.56,99 159.24,109 141.92,99 141.92,79 159.24,69 176.56,79' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='211.21,99 193.88,109 176.56,99 176.56,79 193.88,69 211.21,79' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='245.85,99 228.53,109 211.21,99 211.21,79 228.53,69 245.85,79' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='280.49,99 263.17,109 245.85,99 245.85,79 263.17,69 280.49,79' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='55.32,129 38,139 20.68,129 20.68,109 38,99 55.32,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='89.96,129 72.64,139 55.32,129 55.32,109 72.64,99 89.96,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='124.6,129 107.28,139 89.96,129 89.96,109 107.28,99 124.6,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='159.24,129 141.92,139 124.6,129 124.6,109 141.92,99 159.24,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='193.88,129 176.56,139 159.24,129 159.24,109 176.56,99 193.88,109' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='228.53,129 211.21,139 193.88,129 193.88,109 211.21,99 228.53,109' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='263.17,129 245.85,139 228.53,129 228.53,109 245.85,99 263.17,109' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='72.64,159 55.32,169 38,159 38,139 55.32,129 72.64,139' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='107.28,159 89.96,169 72.64,159 72.64,139 89.96,129 107.28,139' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='141.92,159 124.6,169 107.28,159 107.28,139 124.6,129 141.92,139' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='176.56,159 159.24,169 141.92,159 141.92,139 159.24,129 176.56,139' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='211.21,159 193.88,169 176.56,159 176.56,139 193.88,129 211.21,139' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='245.85,159 228.53,169 211.21,159 211.21,139 228.53,129 245.85,139' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='280.49,159 263.17,169 245.85,159 245.85,139 263.17,129 280.49,139' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='55.32,189 38,199 20.68,189 20.68,169 38,159 55.32,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='89.96,189 72.64,199 55.32,189 55.32,169 72.64,159 89.96,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='124.6,189 107.28,199 89.96,189 89.96,169 107.28,159 124.6,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='159.24,189 141.92,199 124.6,189 124.6,169 141.92,159 159.24,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='193.88,189 176.56,199 159.24,189 159.24,169 176.56,159 193.88,169' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='228.53,189 211.21,199 193.88,189 193.88,169 211.21,159 228.53,169' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='263.17,189 245.85,199 228.53,189 228.53,169 245.85,159 263.17,169' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<circle cx='159.24' cy='89' r='6' fill='none' stroke='#203a46' stroke-width='2.5'/>
+<circle cx='72' cy='119' r='9' fill='#203a46'/>
+<text x='72' y='123' fill='white' font-size='12' font-weight='700'>A</text>
+<circle cx='224' cy='119' r='9' fill='#203a46'/>
+<text x='224' y='123' fill='white' font-size='12' font-weight='700'>B</text>
+<text x='155' y='225' font-size='15' font-weight='600'>A ≈ 21.3/1 ≈ 21.3   ·   B ≈ 12.7</text>
+<text x='465' y='24' font-size='15' font-weight='600'>w(A) = 2     ·     w(B) = 1</text>
+<polygon points='365.32,69 348,79 330.68,69 330.68,49 348,39 365.32,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='399.96,69 382.64,79 365.32,69 365.32,49 382.64,39 399.96,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='434.6,69 417.28,79 399.96,69 399.96,49 417.28,39 434.6,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='469.24,69 451.92,79 434.6,69 434.6,49 451.92,39 469.24,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='503.88,69 486.56,79 469.24,69 469.24,49 486.56,39 503.88,49' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='538.53,69 521.21,79 503.88,69 503.88,49 521.21,39 538.53,49' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='573.17,69 555.85,79 538.53,69 538.53,49 555.85,39 573.17,49' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='382.64,99 365.32,109 348,99 348,79 365.32,69 382.64,79' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='417.28,99 399.96,109 382.64,99 382.64,79 399.96,69 417.28,79' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='451.92,99 434.6,109 417.28,99 417.28,79 434.6,69 451.92,79' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='486.56,99 469.24,109 451.92,99 451.92,79 469.24,69 486.56,79' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='521.21,99 503.88,109 486.56,99 486.56,79 503.88,69 521.21,79' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='555.85,99 538.53,109 521.21,99 521.21,79 538.53,69 555.85,79' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='590.49,99 573.17,109 555.85,99 555.85,79 573.17,69 590.49,79' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='365.32,129 348,139 330.68,129 330.68,109 348,99 365.32,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='399.96,129 382.64,139 365.32,129 365.32,109 382.64,99 399.96,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='434.6,129 417.28,139 399.96,129 399.96,109 417.28,99 434.6,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='469.24,129 451.92,139 434.6,129 434.6,109 451.92,99 469.24,109' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='503.88,129 486.56,139 469.24,129 469.24,109 486.56,99 503.88,109' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='538.53,129 521.21,139 503.88,129 503.88,109 521.21,99 538.53,109' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='573.17,129 555.85,139 538.53,129 538.53,109 555.85,99 573.17,109' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='382.64,159 365.32,169 348,159 348,139 365.32,129 382.64,139' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='417.28,159 399.96,169 382.64,159 382.64,139 399.96,129 417.28,139' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='451.92,159 434.6,169 417.28,159 417.28,139 434.6,129 451.92,139' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='486.56,159 469.24,169 451.92,159 451.92,139 469.24,129 486.56,139' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='521.21,159 503.88,169 486.56,159 486.56,139 503.88,129 521.21,139' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='555.85,159 538.53,169 521.21,159 521.21,139 538.53,129 555.85,139' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='590.49,159 573.17,169 555.85,159 555.85,139 573.17,129 590.49,139' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='365.32,189 348,199 330.68,189 330.68,169 348,159 365.32,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='399.96,189 382.64,199 365.32,189 365.32,169 382.64,159 399.96,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='434.6,189 417.28,199 399.96,189 399.96,169 417.28,159 434.6,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='469.24,189 451.92,199 434.6,189 434.6,169 451.92,159 469.24,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='503.88,189 486.56,199 469.24,189 469.24,169 486.56,159 503.88,169' fill='#75bcb0' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='538.53,189 521.21,199 503.88,189 503.88,169 521.21,159 538.53,169' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<polygon points='573.17,189 555.85,199 538.53,189 538.53,169 555.85,159 573.17,169' fill='#edbc80' stroke='#f8fafb' stroke-width='0.8' stroke-linejoin='round'/>
+<circle cx='469.24' cy='89' r='6' fill='none' stroke='#203a46' stroke-width='2.5'/>
+<circle cx='382' cy='119' r='9' fill='#203a46'/>
+<text x='382' y='123' fill='white' font-size='12' font-weight='700'>A</text>
+<circle cx='534' cy='119' r='9' fill='#203a46'/>
+<text x='534' y='123' fill='white' font-size='12' font-weight='700'>B</text>
+<text x='465' y='225' font-size='15' font-weight='600'>A ≈ 21.3/4 ≈ 5.3   ·   B ≈ 12.7</text>
+</svg>
