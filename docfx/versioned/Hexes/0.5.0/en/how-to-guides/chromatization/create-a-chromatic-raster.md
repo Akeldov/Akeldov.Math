@@ -145,4 +145,4 @@ cells, so reuse these rasters while the source and sampling geometries remain un
 Continue with [Visualize Chromatization](visualize-chromatization.md), or see
 [Create a Barycentric Raster](../rasters/create-a-barycentric-raster.md) for geometric-order
 interpolation. The complete ordering rules are described in
-[Chromatization](../../concepts/spatial-algorithms/chromatization.md).
+[Chromatization](../../concepts/data-storage/rasters/chromatization.md).

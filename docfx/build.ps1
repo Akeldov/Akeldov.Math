@@ -2339,7 +2339,9 @@ function Add-ConceptArticleRedirects {
         [string] $Library,
 
         [Parameter(Mandatory)]
-        [hashtable] $Moves
+        [hashtable] $Moves,
+
+        [hashtable] $SplitTargets = @{}
     )
 
     foreach ($prefix in @('', 'en', 'ru')) {
@@ -2354,6 +2356,17 @@ function Add-ConceptArticleRedirects {
                 $targetHtml = [System.Net.WebUtility]::HtmlEncode("/Akeldov.Math/$targetPath")
                 $canonicalHtml = [System.Net.WebUtility]::HtmlEncode($targetUrl)
                 $targetJson = "/Akeldov.Math/$targetPath" | ConvertTo-Json -Compress
+                $redirectTarget = $targetJson
+                if ($SplitTargets.ContainsKey($move.Key)) {
+                    $alternate = Join-Path $version.FullName "concepts/$($SplitTargets[$move.Key])"
+                    $alternatePath = Get-RelativeSitePath -Root $SiteRoot -Path $alternate
+                    $alternateJson = "/Akeldov.Math/$alternatePath" | ConvertTo-Json -Compress
+                    # Existing section links follow the heading to its new article in each language.
+                    $headings = [regex]::Matches([IO.File]::ReadAllText($alternate), '<h2 id="([^"]+)"')
+                    $ids = @($headings | ForEach-Object { $_.Groups[1].Value })
+                    $idsJson = ConvertTo-Json -InputObject $ids -Compress
+                    $redirectTarget = "($idsJson.some(id => '#' + encodeURIComponent(id) === location.hash) ? $alternateJson : $targetJson)"
+                }
                 $redirectFile = Join-Path $version.FullName "concepts/$($move.Key)"
                 New-Item -ItemType Directory -Path (Split-Path -Parent $redirectFile) -Force | Out-Null
                 $html = @"
@@ -2368,7 +2381,7 @@ function Add-ConceptArticleRedirects {
 </head>
 <body>
   <p><a href="$targetHtml">Continue</a></p>
-  <script>location.replace($targetJson + location.search + location.hash);</script>
+  <script>location.replace($redirectTarget + location.search + location.hash);</script>
 </body>
 </html>
 "@
@@ -3446,11 +3459,14 @@ Add-ConceptArticleRedirects -SiteRoot $siteRoot -SiteBaseUrl $siteBaseUrl -Libra
     'fundamentals/collection-ownership-and-immutability.html' = 'collection-ownership-and-immutability.html'
 }
 Add-ConceptArticleRedirects -SiteRoot $siteRoot -SiteBaseUrl $siteBaseUrl -Library 'Hexes' -Moves @{
+    'spatial-algorithms/chromatization.html' = 'data-storage/maps/chromatization.html'
     'spatial-algorithms/space-partitioning.html' = 'data-storage/maps/space-partitioning.html'
     'spatial-algorithms/pathfinding.html' = 'data-storage/maps/pathfinding.html'
     'spatial-algorithms/pathfinding/reachable-area.html' = 'data-storage/maps/pathfinding/reachable-area.html'
     'spatial-algorithms/pathfinding/reachable-area-by-entry-cost.html' = 'data-storage/maps/pathfinding/reachable-area-by-entry-cost.html'
     'spatial-algorithms/pathfinding/reachable-area-by-exit-cost.html' = 'data-storage/maps/pathfinding/reachable-area-by-exit-cost.html'
+} -SplitTargets @{
+    'spatial-algorithms/chromatization.html' = 'data-storage/rasters/chromatization.html'
 }
 $apiRoot = Join-Path $siteRoot 'api'
 $sitemapEntries = @()

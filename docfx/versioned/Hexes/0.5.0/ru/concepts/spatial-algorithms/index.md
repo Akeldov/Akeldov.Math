@@ -53,7 +53,7 @@
 <xref:Akeldov.Math.Hexes.Chromatization.ChromaticIndexMap> или задавать устойчивый порядок весов
 при растровой выборке.
 
-Переходите к статье [«Хроматизация»](chromatization.md), чтобы различать порядок `Main`, `Left`,
+Переходите к статье [«Хроматизация»](../data-storage/rasters/chromatization.md), чтобы различать порядок `Main`, `Left`,
 `Right` и порядок хроматических классов `Index0`, `Index1`, `Index2`.
 
 ## Как выбрать алгоритм

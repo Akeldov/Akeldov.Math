@@ -144,8 +144,7 @@ reorders the barycentric weights into `Index0`, `Index1`, and `Index2`, making t
 meaning stable even when the main-left-right order changes across the grid. The partial variant
 reorders the presence flags along with the weights.
 
-See [Chromatization](../spatial-algorithms/chromatization.md) for the class pattern and intended
-uses.
+See [Raster Chromatization](rasters/chromatization.md) for geometric and class order in complete and partial triplets.
 
 ## Complete and Partial Rasters
 

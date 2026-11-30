@@ -97,4 +97,4 @@ Console.WriteLine(spatialChromaticMap.Geometry == geometry); // True
 [«Создать хроматический растр»](create-a-chromatic-raster.md), чтобы перенести хроматические данные
 на прямоугольную сетку, или к [«Получить хроматический индекс гекса»](get-a-hex-chromatic-index.md)
 для разового вычисления. Полная модель описана в разделе
-[«Хроматизация»](../../concepts/spatial-algorithms/chromatization.md).
+[«Хроматизация»](../../concepts/data-storage/maps/chromatization.md).

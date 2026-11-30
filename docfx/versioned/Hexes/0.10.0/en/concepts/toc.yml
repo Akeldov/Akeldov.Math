@@ -45,6 +45,8 @@
       href: data-storage/maps/pathfinding.md
     - name: Space Partitioning
       href: data-storage/maps/space-partitioning.md
+    - name: Chromatization
+      href: data-storage/maps/chromatization.md
 - name: Rasters
   href: data-storage/rasters.md
   items:
@@ -68,10 +70,9 @@
       href: data-storage/rasters/chromatic-barycentric-triplet-raster.md
     - name: ChromaticBarycentricPartialTripletRaster
       href: data-storage/rasters/chromatic-barycentric-partial-triplet-raster.md
+    - name: Chromatization
+      href: data-storage/rasters/chromatization.md
 - name: Spatial Algorithms
   href: spatial-algorithms/index.md
-  items:
-    - name: Chromatization
-      href: spatial-algorithms/chromatization.md
 - name: Rasterization
   href: rasterization.md

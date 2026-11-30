@@ -54,5 +54,4 @@ an edge, but they may still influence one another in algorithms whose neighborho
 than one step.
 
 For repeated lookups across a finite topology, continue with
-[Create a Chromatic Map](create-a-chromatic-map.md). The invariant and its use with triplet rasters
-are described in [Chromatization](../../concepts/spatial-algorithms/chromatization.md).
+[Create a Chromatic Map](create-a-chromatic-map.md). See [the map coloring invariant](../../concepts/data-storage/maps/chromatization.md) and [raster component order](../../concepts/data-storage/rasters/chromatization.md).

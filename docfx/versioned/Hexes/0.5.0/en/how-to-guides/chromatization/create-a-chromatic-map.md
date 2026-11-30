@@ -96,4 +96,4 @@ The classes still depend only on index and layout, while `Geometry` controls lat
 sampling. Continue with [Create a Chromatic Raster](create-a-chromatic-raster.md) to sample
 chromatic data on a rectangular grid, or see
 [Get a Hex Chromatic Index](get-a-hex-chromatic-index.md) for one-off classification. The complete
-model is described in [Chromatization](../../concepts/spatial-algorithms/chromatization.md).
+model is described in [Chromatization](../../concepts/data-storage/maps/chromatization.md).

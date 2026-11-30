@@ -41,6 +41,8 @@
       href: data-storage/maps/pathfinding.md
     - name: Разбиение пространства
       href: data-storage/maps/space-partitioning.md
+    - name: Хроматизация
+      href: data-storage/maps/chromatization.md
 - name: Растры
   href: data-storage/rasters.md
   items:
@@ -64,10 +66,9 @@
       href: data-storage/rasters/chromatic-barycentric-triplet-raster.md
     - name: ChromaticBarycentricPartialTripletRaster
       href: data-storage/rasters/chromatic-barycentric-partial-triplet-raster.md
+    - name: Хроматизация
+      href: data-storage/rasters/chromatization.md
 - name: Пространственные алгоритмы
   href: spatial-algorithms/index.md
-  items:
-    - name: Хроматизация
-      href: spatial-algorithms/chromatization.md
 - name: Растеризация
   href: rasterization.md

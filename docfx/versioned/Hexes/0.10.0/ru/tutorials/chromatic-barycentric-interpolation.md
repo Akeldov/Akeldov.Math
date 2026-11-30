@@ -153,4 +153,4 @@ finiteImage.SaveAsPng(Path.GetFullPath("chromatic-barycentric-finite.png"));
 точек выборки. API полных и частичных растров описан в разделе
 [«Создание хроматического растра»](../how-to-guides/chromatization/create-a-chromatic-raster.md),
 а трёхцветный инвариант — в статье
-[«Хроматизация»](../concepts/spatial-algorithms/chromatization.md).
+[«Хроматизация»](../concepts/data-storage/maps/chromatization.md).

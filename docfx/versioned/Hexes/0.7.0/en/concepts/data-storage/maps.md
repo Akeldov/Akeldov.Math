@@ -7,6 +7,7 @@ per-cell state.
 
 For routes with separate entry and exit costs, see [Pathfinding](maps/pathfinding.md).
 For assigning hexes to territories, see [Space Partitioning](maps/space-partitioning.md).
+For the three classes of hexes and the coloring of adjacent cells, see [Chromatization](maps/chromatization.md).
 
 ## Precomputed Maps
 

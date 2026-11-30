@@ -53,6 +53,4 @@ int chromaticIndex = hexIndex.GetOddRChromaticClass();
 общего ребра, но всё ещё могут влиять друг на друга в алгоритмах с окрестностью глубже одного шага.
 
 Для повторных запросов по конечной топологии перейдите к разделу
-[«Создать хроматическую карту»](create-a-chromatic-map.md). Инвариант и его использование с
-Triplet-растрами описаны в разделе
-[«Хроматизация»](../../concepts/spatial-algorithms/chromatization.md).
+[«Создать хроматическую карту»](create-a-chromatic-map.md). См. [инвариант раскраски карты](../../concepts/data-storage/maps/chromatization.md) и [порядок компонентов в растре](../../concepts/data-storage/rasters/chromatization.md).

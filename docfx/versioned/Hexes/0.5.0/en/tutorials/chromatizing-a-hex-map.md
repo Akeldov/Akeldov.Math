@@ -111,9 +111,7 @@ Console.WriteLine(chromaticClass); // 0
 infinite hex lattice. The `ChromaticIndexMap` indexer, by contrast, accepts only indices inside its
 finite topology.
 
-You now have a repeatable three-pass partition of the map. See the
-[Chromatization concept](../concepts/spatial-algorithms/chromatization.md) for the mathematical
-invariant and triplet ordering rules. Continue with
+You now have a repeatable three-pass partition of the map. See [the map coloring invariant](../concepts/data-storage/maps/chromatization.md) and [raster component order](../concepts/data-storage/rasters/chromatization.md). Continue with
 [Create a Chromatic Raster](../how-to-guides/chromatization/create-a-chromatic-raster.md) when you
 need class-ordered interpolation weights on a rectangular sampling grid.
 

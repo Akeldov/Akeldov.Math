@@ -116,5 +116,5 @@ application needs rebuilt groups, construct a new model from the changed assignm
 treating the old `Cells` as current for the copy.
 
 Return to the [Maps overview](../maps.md), or continue to
-[Chromatization](../../spatial-algorithms/chromatization.md) when classification must depend only on logical index and
+[Chromatization](chromatization.md) when classification must depend only on logical index and
 layout.

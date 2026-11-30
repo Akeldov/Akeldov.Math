@@ -20,7 +20,7 @@ byte chromaticClass = map[new VectorXYInt(1, 1)];
 
 Use the class to select one of three channels or to associate hex data with chromatic interpolation. Classes depend on topology and layout. The finite boundary does not create missing slots: each valid hex has one class.
 
-Construction fills internal storage once; indexers are read-only. Class 0 is a valid result and must not be interpreted as absence. See [Chromatization](../../spatial-algorithms/chromatization.md) for the pattern and [Rasters](../rasters.md) for spatially sampled class triplets.
+Construction fills internal storage once; indexers are read-only. Class 0 is a valid result and must not be interpreted as absence. See [Chromatization](chromatization.md) for the pattern and [Rasters](../rasters.md) for spatially sampled class triplets.
 
 ## Storage and Indexing
 

@@ -7,5 +7,4 @@ Practical guides for assigning and visualizing three-color classes on hex grids:
 - [Create a chromatic raster](create-a-chromatic-raster.md) for class and interpolation channels.
 - [Visualize chromatization](visualize-chromatization.md) as discrete or blended color images.
 
-For the underlying invariant and ordering rules, see
-[Chromatization](../../concepts/spatial-algorithms/chromatization.md).
+See [the map coloring invariant](../../concepts/data-storage/maps/chromatization.md) and [raster component order](../../concepts/data-storage/rasters/chromatization.md).

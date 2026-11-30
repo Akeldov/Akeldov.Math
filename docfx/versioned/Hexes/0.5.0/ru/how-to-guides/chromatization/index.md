@@ -7,5 +7,4 @@
 - [Создать хроматический растр](create-a-chromatic-raster.md) для каналов классов и интерполяции.
 - [Визуализировать хроматизацию](visualize-chromatization.md) как дискретное или смешанное изображение.
 
-Основной инвариант и правила порядка описаны в разделе
-[«Хроматизация»](../../concepts/spatial-algorithms/chromatization.md).
+См. [инвариант раскраски карты](../../concepts/data-storage/maps/chromatization.md) и [порядок компонентов в растре](../../concepts/data-storage/rasters/chromatization.md).

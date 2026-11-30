@@ -148,4 +148,4 @@ if (partialWeights.HasIndex2)
 Продолжите с разделом [«Визуализировать хроматизацию»](visualize-chromatization.md) или обратитесь к
 [«Создать барицентрический растр»](../rasters/create-a-barycentric-raster.md) для интерполяции в
 геометрическом порядке. Полные правила порядка описаны в разделе
-[«Хроматизация»](../../concepts/spatial-algorithms/chromatization.md).
+[«Хроматизация»](../../concepts/data-storage/rasters/chromatization.md).

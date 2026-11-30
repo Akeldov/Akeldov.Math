@@ -185,4 +185,4 @@ Reuse the same `HexMapGeometry` and `RasterGeometry` for related index, class, a
 rasters: equal pixel counts alone do not guarantee that samples align. See
 [Create a Chromatic Raster](../how-to-guides/chromatization/create-a-chromatic-raster.md) for
 complete and partial raster APIs and
-[Chromatization](../concepts/spatial-algorithms/chromatization.md) for the three-color invariant.
+[Chromatization](../concepts/data-storage/maps/chromatization.md) for the three-color invariant.

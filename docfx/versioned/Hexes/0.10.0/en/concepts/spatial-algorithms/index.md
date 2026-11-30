@@ -58,7 +58,7 @@ belong to different classes. Classes are derived without inspecting map values a
 directly, stored in <xref:Akeldov.Math.Hexes.Chromatization.ChromaticIndexMap>, or used to give
 raster weights a stable order.
 
-Continue to [Chromatization](chromatization.md) to distinguish `Main`, `Left`, `Right` order from
+Continue to [Chromatization](../data-storage/rasters/chromatization.md) to distinguish `Main`, `Left`, `Right` order from
 chromatic `Index0`, `Index1`, `Index2` order.
 
 ## Perlin Noise Partitioning
