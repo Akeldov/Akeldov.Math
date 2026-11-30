@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="340" viewBox="0 0 540 340">
+  <title>Minimum-cost route on a 3 × 2 OddR map</title>
+  <defs>
+    <path id="hex" d="M0 -80.8 70 -40.4 70 40.4 0 80.8 -70 40.4 -70 -40.4Z"/>
+    <marker id="detour" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="m0 0 10 5 -10 5Z" fill="#12675d"/></marker>
+    <marker id="direct" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="m0 0 10 5 -10 5Z" fill="#985123"/></marker>
+  </defs>
+  <rect width="540" height="340" rx="12" fill="#f8fafb"/>
+  <g stroke="#748793" stroke-width="1.5" stroke-linejoin="round">
+    <use href="#hex" x="95" y="95" fill="#d8eee9"/>
+    <use href="#hex" x="235" y="95" fill="#f9e7d4"/>
+    <use href="#hex" x="375" y="95" fill="#d8eee9"/>
+    <use href="#hex" x="165" y="216.2" fill="#e7f4f0"/>
+    <use href="#hex" x="305" y="216.2" fill="#e7f4f0"/>
+    <use href="#hex" x="445" y="216.2" fill="#edf1f4"/>
+  </g>
+  <g fill="none" stroke-width="4" stroke-linecap="round">
+    <g stroke="#985123" stroke-dasharray="7 7" marker-end="url(#direct)">
+      <path d="M106 95H221"/>
+      <path d="M246 95H361"/>
+    </g>
+    <g stroke="#12675d" marker-end="url(#detour)">
+      <path d="m101 105 57 99"/>
+      <path d="M175 216.2H291"/>
+      <path d="m311 206 57 -99"/>
+    </g>
+  </g>
+  <g fill="#243b49">
+    <circle cx="95" cy="95" r="6"/>
+    <circle cx="235" cy="95" r="4"/>
+    <circle cx="375" cy="95" r="6"/>
+    <circle cx="165" cy="216.2" r="4"/>
+    <circle cx="305" cy="216.2" r="4"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="18" text-anchor="middle" fill="#243b49" font-weight="600">
+    <text x="95" y="72">(0, 0)</text>
+    <text x="235" y="72">(1, 0)</text>
+    <text x="375" y="72">(2, 0)</text>
+    <text x="165" y="248">(0, 1)</text>
+    <text x="305" y="248">(1, 1)</text>
+    <text x="445" y="248">(2, 1)</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="18" text-anchor="middle" fill="#243b49" font-weight="700" paint-order="stroke" stroke="#f8fafb" stroke-width="5" stroke-linejoin="round">
+    <g fill="#985123">
+      <text x="165" y="87">101</text>
+      <text x="305" y="87">101</text>
+    </g>
+    <g fill="#12675d">
+      <text x="141" y="153">2</text>
+      <text x="235" y="207">2</text>
+      <text x="327" y="153">2</text>
+    </g>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="18" text-anchor="middle" fill="#243b49">
+    <path d="M61 318h31" stroke="#985123" stroke-width="4" stroke-dasharray="7 5"/>
+    <text x="175" y="324">101 + 101 = 202</text>
+    <path d="M296 318h31" stroke="#12675d" stroke-width="4"/>
+    <text x="395" y="324">2 + 2 + 2 = 6</text>
+  </g>
+</svg>

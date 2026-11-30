@@ -31,6 +31,8 @@ One directed step is calculated as follows:
 cost(from → to) = ExitCosts[from] + EntryCosts[to]
 ```
 
+![From A to B, leaving A costs 1 and entering B costs 2, for a total of 3. From B to A, the costs are 3 and 4, for a total of 7.](~/assets/hexes/pathfinding/directed-transfer.svg)
+
 Transitions `A → B` and `B → A` can therefore have different costs. A route does not charge the
 entry cost of its first hex or the exit cost of its last hex; only transitions that are actually
 taken contribute to the total.
@@ -56,6 +58,8 @@ every search, including a search whose source and destination are equal.
 | `ExitCosts[index]` | The hex cannot be left for a neighbor |
 | Both maps | The hex is completely isolated from other cells |
 
+![With infinite entry cost at A, only A → B is possible. With infinite exit cost at A, only B → A is possible. With both costs infinite, both directions are blocked.](~/assets/hexes/pathfinding/infinite-costs.svg)
+
 This separation can model one-way restrictions. For example, an infinite entry cost does not
 prevent a route from starting in that cell, while an infinite exit cost at the destination does
 not prevent the route from ending there.
@@ -64,6 +68,8 @@ not prevent the route from ending there.
 
 In this example, the direct route crosses an expensive upper cell. The algorithm chooses a longer
 but cheaper detour through the lower row.
+
+![On the 3 × 2 OddR map, the dashed route from (0, 0) to (2, 0) costs 101 + 101 = 202. The solid route through (0, 1) and (1, 1) costs 2 + 2 + 2 = 6.](~/assets/hexes/pathfinding/minimum-cost-route.svg)
 
 ```csharp
 using Akeldov.Math.Hexes;

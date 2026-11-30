@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="0 0 440 240">
+  <title>Directed transfer costs between adjacent hexes</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="m0 0 10 5 -10 5Z" fill="#12675d"/></marker>
+  </defs>
+  <rect width="440" height="240" rx="12" fill="#f8fafb"/>
+  <g stroke="#748793" stroke-width="1.5" stroke-linejoin="round">
+    <path d="m130 16 90 52v104l-90 52 -90 -52V68Z" fill="#e7f4f0"/>
+    <path d="m310 16 90 52v104l-90 52 -90 -52V68Z" fill="#e8eff6"/>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="24" text-anchor="middle" fill="#243b49" font-weight="700">
+    <text x="106" y="94">A</text>
+    <text x="334" y="94">B</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="16" text-anchor="middle" fill="#243b49">
+    <text x="106" y="125">Exit = 1</text>
+    <text x="106" y="149">Entry = 4</text>
+    <text x="334" y="125">Exit = 3</text>
+    <text x="334" y="149">Entry = 2</text>
+  </g>
+  <g font-family="Segoe UI, sans-serif" font-size="18" text-anchor="middle" fill="#243b49" font-weight="600" paint-order="stroke" stroke="#f8fafb" stroke-width="5" stroke-linejoin="round">
+    <text x="220" y="84">1 + 2 = 3</text>
+    <text x="220" y="143">3 + 4 = 7</text>
+  </g>
+  <g fill="none" stroke="#12675d" stroke-width="3.5" marker-end="url(#tip)">
+    <path d="M161 96H278"/>
+    <path d="M279 155H162"/>
+  </g>
+</svg>
