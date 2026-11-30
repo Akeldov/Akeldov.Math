@@ -3446,6 +3446,7 @@ Add-ConceptArticleRedirects -SiteRoot $siteRoot -SiteBaseUrl $siteBaseUrl -Libra
     'fundamentals/collection-ownership-and-immutability.html' = 'collection-ownership-and-immutability.html'
 }
 Add-ConceptArticleRedirects -SiteRoot $siteRoot -SiteBaseUrl $siteBaseUrl -Library 'Hexes' -Moves @{
+    'spatial-algorithms/space-partitioning.html' = 'data-storage/maps/space-partitioning.html'
     'spatial-algorithms/pathfinding.html' = 'data-storage/maps/pathfinding.html'
     'spatial-algorithms/pathfinding/reachable-area.html' = 'data-storage/maps/pathfinding/reachable-area.html'
     'spatial-algorithms/pathfinding/reachable-area-by-entry-cost.html' = 'data-storage/maps/pathfinding/reachable-area-by-entry-cost.html'

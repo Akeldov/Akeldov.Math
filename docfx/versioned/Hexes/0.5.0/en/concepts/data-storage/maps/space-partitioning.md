@@ -115,6 +115,6 @@ Changing that map does not modify the original result or its `HexIndexes` lists.
 application needs rebuilt groups, construct a new model from the changed assignments instead of
 treating the old `Cells` as current for the copy.
 
-Return to the [Spatial Algorithms overview](index.md), or continue to
-[Chromatization](chromatization.md) when classification must depend only on logical index and
+Return to the [Maps overview](../maps.md), or continue to
+[Chromatization](../../spatial-algorithms/chromatization.md) when classification must depend only on logical index and
 layout.

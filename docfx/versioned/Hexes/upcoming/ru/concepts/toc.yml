@@ -50,6 +50,8 @@
           href: data-storage/maps/pathfinding/reachable-area-by-entry-cost.md
         - name: GetReachableAreaByExitCost
           href: data-storage/maps/pathfinding/reachable-area-by-exit-cost.md
+    - name: Разбиение пространства
+      href: data-storage/maps/space-partitioning.md
 - name: Растры
   href: data-storage/rasters.md
   items:
@@ -76,8 +78,6 @@
 - name: Пространственные алгоритмы
   href: spatial-algorithms/index.md
   items:
-    - name: Разбиение пространства
-      href: spatial-algorithms/space-partitioning.md
     - name: Хроматизация
       href: spatial-algorithms/chromatization.md
 - name: Растеризация

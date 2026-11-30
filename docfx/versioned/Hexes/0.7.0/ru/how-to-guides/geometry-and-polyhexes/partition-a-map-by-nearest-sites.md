@@ -124,7 +124,7 @@ VoronoiHexPartitionMap secondPartition = partitioner.Partition(
 вызывающему карта с изменяемыми назначениями.
 
 Формула взвешенного расстояния и особое поведение нулевого и бесконечного весов описаны в разделе
-[«Разбиение пространства»](../../concepts/spatial-algorithms/space-partitioning.md).
+[«Разбиение пространства»](../../concepts/data-storage/maps/space-partitioning.md).
 
 ## ?????? ?????? ? ????? ????????
 

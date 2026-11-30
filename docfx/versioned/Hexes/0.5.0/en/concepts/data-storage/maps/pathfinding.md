@@ -119,5 +119,5 @@ Both `from` and `to` must be inside the topology. Mismatched cost-map topologies
 `HexTransferCostMap` is constructed, and out-of-map indices are rejected when the search starts.
 
 Return to the [Maps overview](../maps.md), or continue to
-[Space Partitioning](../../spatial-algorithms/space-partitioning.md) when cells must be classified by world-space position
+[Space Partitioning](space-partitioning.md) when cells must be classified by world-space position
 rather than connected by a route.

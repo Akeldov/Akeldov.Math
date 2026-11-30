@@ -28,7 +28,7 @@ foreach (VoronoiHexPartitionCell cell in partition.Cells)
 
 Site positions and stored centers must use the same coordinate space. Without a region mask,
 a site outside the map can still receive hexes. For finite positive weights, assignment minimizes
-`distance / weight`. See [Space Partitioning](../../concepts/spatial-algorithms/space-partitioning.md)
+`distance / weight`. See [Space Partitioning](../../concepts/data-storage/maps/space-partitioning.md)
 for zero and infinite weights.
 
 ## Exclude Hexes with a Participation Mask

@@ -48,7 +48,7 @@ partition: the algorithm classifies whole hexes by their centers and does not co
 boundaries inside cells. The result is available both as a per-index assignment and as the list
 of hexes belonging to each Voronoi cell.
 
-Continue to [Space Partitioning](space-partitioning.md) to learn how weights affect assignment and
+Continue to [Space Partitioning](../data-storage/maps/space-partitioning.md) to learn how weights affect assignment and
 how to work with the partition result.
 
 ## Chromatization
@@ -93,7 +93,7 @@ and specialized cell metadata, and preserves unassigned hexes in partial maps.
 
 Use it before connectivity-preserving diffusion when disconnected pieces should become
 independent territories. Spatial overloads retain geometry; keep the receiver's spatial static
-type to select them. See [Space Partitioning](space-partitioning.md).
+type to select them. See [Space Partitioning](../data-storage/maps/space-partitioning.md).
 
 ## Boolean Morphology
 

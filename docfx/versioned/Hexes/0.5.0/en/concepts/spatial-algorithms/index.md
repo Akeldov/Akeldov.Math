@@ -42,7 +42,7 @@ partition: the algorithm classifies whole hexes by their centers and does not co
 boundaries inside cells. The result is available both as a per-index assignment and as the list
 of hexes belonging to each Voronoi cell.
 
-Continue to [Space Partitioning](space-partitioning.md) to learn how weights affect assignment and
+Continue to [Space Partitioning](../data-storage/maps/space-partitioning.md) to learn how weights affect assignment and
 how to work with the immutable result.
 
 ## Chromatization

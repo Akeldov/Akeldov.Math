@@ -96,4 +96,4 @@ VoronoiHexPartitionCell cell = partition.Cells[cellId];
 `ToMutableParticipationMask()` копирует исходную маску частичного разбиения.
 
 Примеры, маски и переход с 0.7.0 описаны в руководстве
-[«Разбиение карты по ближайшим сайтам»](../../how-to-guides/geometry-and-polyhexes/partition-a-map-by-nearest-sites.md).
+[«Разбиение карты по ближайшим сайтам»](../../../how-to-guides/geometry-and-polyhexes/partition-a-map-by-nearest-sites.md).

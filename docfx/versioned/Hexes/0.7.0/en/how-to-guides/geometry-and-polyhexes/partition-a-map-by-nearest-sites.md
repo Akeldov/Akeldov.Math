@@ -120,7 +120,7 @@ result: its per-hex assignments remain consistent with `Cells` and each cell's `
 `ToMutableHexMap()` when you need a new caller-owned map whose assignments can be changed.
 
 For the weighted-distance formula and the special behavior of zero and infinite weights, see
-[Space Partitioning](../../concepts/spatial-algorithms/space-partitioning.md).
+[Space Partitioning](../../concepts/data-storage/maps/space-partitioning.md).
 
 ## Empty Cells and Region Masks
 

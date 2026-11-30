@@ -6,6 +6,7 @@ cell count; the map supplies the data. Use maps for terrain, masks, costs, label
 per-cell state.
 
 For routes with separate entry and exit costs, see [Pathfinding](maps/pathfinding.md).
+For assigning hexes to territories, see [Space Partitioning](maps/space-partitioning.md).
 
 ## Precomputed Maps
 

@@ -29,7 +29,7 @@ foreach (VoronoiHexPartitionCell cell in partition.Cells)
 Сайты и сохранённые центры должны находиться в одном координатном пространстве. Без маски
 регионов сайт вне карты может получать гексы. Для конечных положительных весов минимизируется
 `distance / weight`. Нулевые и бесконечные веса описаны в разделе
-[«Разбиение пространства»](../../concepts/spatial-algorithms/space-partitioning.md).
+[«Разбиение пространства»](../../concepts/data-storage/maps/space-partitioning.md).
 
 ## Исключение гексов маской участия
 
