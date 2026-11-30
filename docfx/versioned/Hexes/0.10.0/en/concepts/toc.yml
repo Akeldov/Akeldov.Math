@@ -41,6 +41,8 @@
       href: data-storage/maps/export.md
     - name: Import
       href: data-storage/maps/import.md
+    - name: Pathfinding
+      href: data-storage/maps/pathfinding.md
 - name: Rasters
   href: data-storage/rasters.md
   items:
@@ -67,8 +69,6 @@
 - name: Spatial Algorithms
   href: spatial-algorithms/index.md
   items:
-    - name: Pathfinding
-      href: spatial-algorithms/pathfinding.md
     - name: Space Partitioning
       href: spatial-algorithms/space-partitioning.md
     - name: Chromatization

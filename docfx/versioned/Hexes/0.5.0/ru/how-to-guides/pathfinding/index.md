@@ -8,4 +8,4 @@
 - [Обработать отсутствие доступного пути](handle-no-available-path.md), когда поиск возвращает `null`.
 
 Алгоритм и модель стоимости описаны в разделе
-[«Поиск пути»](../../concepts/spatial-algorithms/pathfinding.md).
+[«Поиск пути»](../../concepts/data-storage/maps/pathfinding.md).

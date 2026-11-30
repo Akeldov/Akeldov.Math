@@ -37,6 +37,8 @@
       href: data-storage/maps/index-partial-septuplet-map.md
     - name: ChromaticIndexMap
       href: data-storage/maps/chromatic-index-map.md
+    - name: Pathfinding
+      href: data-storage/maps/pathfinding.md
 - name: Rasters
   href: data-storage/rasters.md
   items:
@@ -63,8 +65,6 @@
 - name: Spatial Algorithms
   href: spatial-algorithms/index.md
   items:
-    - name: Pathfinding
-      href: spatial-algorithms/pathfinding.md
     - name: Space Partitioning
       href: spatial-algorithms/space-partitioning.md
     - name: Chromatization

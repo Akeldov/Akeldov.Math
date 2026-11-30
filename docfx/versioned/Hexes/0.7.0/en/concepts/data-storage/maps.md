@@ -5,6 +5,8 @@ A hex map associates one value with every cell of a rectangular
 cell count; the map supplies the data. Use maps for terrain, masks, costs, labels, or any other
 per-cell state.
 
+For routes with separate entry and exit costs, see [Pathfinding](maps/pathfinding.md).
+
 ## Precomputed Maps
 
 Use these maps to reuse values derived from the source grid:

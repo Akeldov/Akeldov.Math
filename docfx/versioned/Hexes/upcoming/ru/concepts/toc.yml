@@ -41,6 +41,15 @@
       href: data-storage/maps/export.md
     - name: Импорт
       href: data-storage/maps/import.md
+    - name: Поиск пути
+      href: data-storage/maps/pathfinding.md
+      items:
+        - name: GetReachableArea
+          href: data-storage/maps/pathfinding/reachable-area.md
+        - name: GetReachableAreaByEntryCost
+          href: data-storage/maps/pathfinding/reachable-area-by-entry-cost.md
+        - name: GetReachableAreaByExitCost
+          href: data-storage/maps/pathfinding/reachable-area-by-exit-cost.md
 - name: Растры
   href: data-storage/rasters.md
   items:
@@ -67,15 +76,6 @@
 - name: Пространственные алгоритмы
   href: spatial-algorithms/index.md
   items:
-    - name: Поиск пути
-      href: spatial-algorithms/pathfinding.md
-      items:
-        - name: GetReachableArea
-          href: spatial-algorithms/pathfinding/reachable-area.md
-        - name: GetReachableAreaByEntryCost
-          href: spatial-algorithms/pathfinding/reachable-area-by-entry-cost.md
-        - name: GetReachableAreaByExitCost
-          href: spatial-algorithms/pathfinding/reachable-area-by-exit-cost.md
     - name: Разбиение пространства
       href: spatial-algorithms/space-partitioning.md
     - name: Хроматизация

@@ -95,4 +95,4 @@ The step combines the forest's exit cost of `2` with the plain's entry cost of `
 Use only non-negative finite values for ordinary traversable cells. `FindShortestPath` rejects
 negative values, `float.NaN`, and negative infinity. To block movement with positive infinity,
 continue with [Exclude Impassable Hexes](exclude-impassable-hexes.md). For the complete cost and
-directionality contract, see [Pathfinding](../../concepts/spatial-algorithms/pathfinding.md).
+directionality contract, see [Pathfinding](../../concepts/data-storage/maps/pathfinding.md).

@@ -8,4 +8,4 @@ Practical guides for finding minimum-cost routes through finite hex maps:
 - [Handle no available path](handle-no-available-path.md) when the search returns `null`.
 
 For the underlying algorithm and cost model, see
-[Pathfinding](../../concepts/spatial-algorithms/pathfinding.md).
+[Pathfinding](../../concepts/data-storage/maps/pathfinding.md).

@@ -96,4 +96,4 @@ Console.WriteLine($"Из леса на равнину: {transferCosts.GetTransfe
 `FindShortestPath` отклоняет отрицательные значения, `float.NaN` и отрицательную бесконечность.
 Чтобы запретить движение с помощью положительной бесконечности, перейдите к разделу
 [«Исключить непроходимые гексы»](exclude-impassable-hexes.md). Полный контракт стоимости и
-направления переходов описан в разделе [«Поиск пути»](../../concepts/spatial-algorithms/pathfinding.md).
+направления переходов описан в разделе [«Поиск пути»](../../concepts/data-storage/maps/pathfinding.md).

@@ -2327,27 +2327,26 @@ function Update-SiteAssetRelativeLinks {
         }
 }
 
-function Add-Spatial2DArticleRedirects {
+function Add-ConceptArticleRedirects {
     param(
         [Parameter(Mandatory)]
         [string] $SiteRoot,
 
         [Parameter(Mandatory)]
-        [string] $SiteBaseUrl
+        [string] $SiteBaseUrl,
+
+        [Parameter(Mandatory)]
+        [string] $Library,
+
+        [Parameter(Mandatory)]
+        [hashtable] $Moves
     )
 
-    $moves = @{
-        'fundamentals/index.html' = 'geometry-model/index.html'
-        'fundamentals/angles-and-units.html' = 'geometry-model/angles-and-units.html'
-        'fundamentals/coordinate-system/index.html' = 'geometry-model/coordinate-system/index.html'
-        'fundamentals/coordinate-system/discrete-indices.html' = 'geometry-model/coordinate-system/discrete-indices.html'
-        'fundamentals/collection-ownership-and-immutability.html' = 'collection-ownership-and-immutability.html'
-    }
     foreach ($prefix in @('', 'en', 'ru')) {
-        $libraryRoot = Join-Path $SiteRoot "$prefix/Spatial2D"
+        $libraryRoot = Join-Path $SiteRoot "$prefix/$Library"
         foreach ($version in Get-ChildItem -LiteralPath $libraryRoot -Directory) {
             if ($version.Name -eq 'latest') { continue }
-            foreach ($move in $moves.GetEnumerator()) {
+            foreach ($move in $Moves.GetEnumerator()) {
                 $target = Join-Path $version.FullName "concepts/$($move.Value)"
                 if (-not (Test-Path -LiteralPath $target)) { continue }
                 $targetPath = Get-RelativeSitePath -Root $SiteRoot -Path $target
@@ -3439,7 +3438,19 @@ $docfxConfig = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'docfx.json') `
     -Raw -Encoding UTF8 |
     ConvertFrom-Json
 $siteBaseUrl = $docfxConfig.build.sitemap.baseUrl.TrimEnd('/') + '/'
-Add-Spatial2DArticleRedirects -SiteRoot $siteRoot -SiteBaseUrl $siteBaseUrl
+Add-ConceptArticleRedirects -SiteRoot $siteRoot -SiteBaseUrl $siteBaseUrl -Library 'Spatial2D' -Moves @{
+    'fundamentals/index.html' = 'geometry-model/index.html'
+    'fundamentals/angles-and-units.html' = 'geometry-model/angles-and-units.html'
+    'fundamentals/coordinate-system/index.html' = 'geometry-model/coordinate-system/index.html'
+    'fundamentals/coordinate-system/discrete-indices.html' = 'geometry-model/coordinate-system/discrete-indices.html'
+    'fundamentals/collection-ownership-and-immutability.html' = 'collection-ownership-and-immutability.html'
+}
+Add-ConceptArticleRedirects -SiteRoot $siteRoot -SiteBaseUrl $siteBaseUrl -Library 'Hexes' -Moves @{
+    'spatial-algorithms/pathfinding.html' = 'data-storage/maps/pathfinding.html'
+    'spatial-algorithms/pathfinding/reachable-area.html' = 'data-storage/maps/pathfinding/reachable-area.html'
+    'spatial-algorithms/pathfinding/reachable-area-by-entry-cost.html' = 'data-storage/maps/pathfinding/reachable-area-by-entry-cost.html'
+    'spatial-algorithms/pathfinding/reachable-area-by-exit-cost.html' = 'data-storage/maps/pathfinding/reachable-area-by-exit-cost.html'
+}
 $apiRoot = Join-Path $siteRoot 'api'
 $sitemapEntries = @()
 $russianFallbackPages = @()

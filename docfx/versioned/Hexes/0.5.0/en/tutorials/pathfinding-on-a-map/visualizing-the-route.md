@@ -64,4 +64,4 @@ The route avoids both the impassable water and the more expensive forest. The le
 only a console presentation detail; topology determines real adjacency.
 
 You now have a complete terrain-aware pathfinding example. For the cost model, validation rules,
-and one-way restrictions, continue with the [Pathfinding concept](../../concepts/spatial-algorithms/pathfinding.md).
+and one-way restrictions, continue with the [Pathfinding concept](../../concepts/data-storage/maps/pathfinding.md).

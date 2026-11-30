@@ -103,4 +103,4 @@ Console.WriteLine($"Стоимость маршрута: {reopenedPath!.TotalCos
 Создание исходного поиска показано в разделе
 [«Найти путь между двумя гексами»](find-a-path-between-two-hexes.md). Управление недоступными переходами описано в разделе
 [«Исключить непроходимые гексы»](exclude-impassable-hexes.md). Полное поведение описано в разделе
-[«Поиск пути»](../../concepts/spatial-algorithms/pathfinding.md).
+[«Поиск пути»](../../concepts/data-storage/maps/pathfinding.md).

@@ -118,6 +118,6 @@ application behavior depend on one particular equivalent sequence.
 Both `from` and `to` must be inside the topology. Mismatched cost-map topologies are rejected when
 `HexTransferCostMap` is constructed, and out-of-map indices are rejected when the search starts.
 
-Return to the [Spatial Algorithms overview](index.md), or continue to
-[Space Partitioning](space-partitioning.md) when cells must be classified by world-space position
+Return to the [Maps overview](../maps.md), or continue to
+[Space Partitioning](../../spatial-algorithms/space-partitioning.md) when cells must be classified by world-space position
 rather than connected by a route.

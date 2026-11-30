@@ -96,4 +96,4 @@ foreach (VectorXYInt index in path.HexIndexes)
 Блокировка ячеек показана в разделе [«Исключить непроходимые гексы»](exclude-impassable-hexes.md). При
 возврате `null` перейдите к разделу [«Обработать отсутствие доступного пути»](handle-no-available-path.md).
 Полный контракт алгоритма и проверок описан в разделе
-[«Поиск пути»](../../concepts/spatial-algorithms/pathfinding.md).
+[«Поиск пути»](../../concepts/data-storage/maps/pathfinding.md).

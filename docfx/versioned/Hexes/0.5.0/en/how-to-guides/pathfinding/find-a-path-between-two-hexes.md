@@ -94,4 +94,4 @@ To configure the maps used above, see [Set Transfer Costs](set-transfer-costs.md
 see [Exclude Impassable Hexes](exclude-impassable-hexes.md). For an application-specific fallback
 when the result is `null`, continue with [Handle No Available Path](handle-no-available-path.md).
 The full algorithm and validation contract is described in
-[Pathfinding](../../concepts/spatial-algorithms/pathfinding.md).
+[Pathfinding](../../concepts/data-storage/maps/pathfinding.md).

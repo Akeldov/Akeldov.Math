@@ -104,4 +104,4 @@ has a total cost of `0`, provided all stored costs are valid.
 To create the initial search, see
 [Find a Path Between Two Hexes](find-a-path-between-two-hexes.md). To control which transitions are
 unavailable, see [Exclude Impassable Hexes](exclude-impassable-hexes.md). The complete behavior is
-described in [Pathfinding](../../concepts/spatial-algorithms/pathfinding.md).
+described in [Pathfinding](../../concepts/data-storage/maps/pathfinding.md).

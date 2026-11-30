@@ -32,7 +32,7 @@ transitions. <xref:Akeldov.Math.Hexes.Pathfinding.HexTransferCostMap> defines on
 cost of the source hex plus the entry cost of the next hex. `FindShortestPath` uses Dijkstra's
 algorithm and returns a route with the minimum total cost.
 
-Continue to [Pathfinding](pathfinding.md) to configure directed costs, obstacles, and unreachable
+Continue to [Pathfinding](../data-storage/maps/pathfinding.md) to configure directed costs, obstacles, and unreachable
 destinations.
 
 ## Space Partitioning

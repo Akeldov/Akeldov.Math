@@ -93,4 +93,4 @@ Positive infinity is the only non-finite value supported as a barrier. Negative 
 `float.NaN`, and negative infinity cause `FindShortestPath` to throw an
 `InvalidOperationException`. To configure ordinary traversal costs, see
 [Set Transfer Costs](set-transfer-costs.md). For the complete pathfinding contract, see
-[Pathfinding](../../concepts/spatial-algorithms/pathfinding.md).
+[Pathfinding](../../concepts/data-storage/maps/pathfinding.md).

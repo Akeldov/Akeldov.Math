@@ -99,4 +99,4 @@ for (int index = 0; index < topology.Count; index++)
 Отрицательные стоимости, `float.NaN` и отрицательная бесконечность приводят к исключению
 `InvalidOperationException` в `FindShortestPath`. Обычная стоимость переходов настраивается по инструкции
 [«Задать стоимость переходов»](set-transfer-costs.md). Полный контракт поиска пути описан в разделе
-[«Поиск пути»](../../concepts/spatial-algorithms/pathfinding.md).
+[«Поиск пути»](../../concepts/data-storage/maps/pathfinding.md).

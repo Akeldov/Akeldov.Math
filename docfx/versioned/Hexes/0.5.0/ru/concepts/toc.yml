@@ -37,6 +37,8 @@
       href: data-storage/maps/index-partial-septuplet-map.md
     - name: ChromaticIndexMap
       href: data-storage/maps/chromatic-index-map.md
+    - name: Поиск пути
+      href: data-storage/maps/pathfinding.md
 - name: Растры
   href: data-storage/rasters.md
   items:
@@ -63,8 +65,6 @@
 - name: Пространственные алгоритмы
   href: spatial-algorithms/index.md
   items:
-    - name: Поиск пути
-      href: spatial-algorithms/pathfinding.md
     - name: Разбиение пространства
       href: spatial-algorithms/space-partitioning.md
     - name: Хроматизация
