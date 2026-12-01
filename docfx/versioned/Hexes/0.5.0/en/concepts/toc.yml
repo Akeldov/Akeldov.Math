@@ -29,6 +29,21 @@
 - name: Maps
   href: data-storage/maps.md
   items:
+    - name: Primitive Value Maps
+      href: data-storage/maps/primitive-value-maps.md
+      items:
+        - name: BoolHexMap
+          href: data-storage/maps/primitive-value-maps/bool-hex-map.md
+        - name: SpatialBoolHexMap
+          href: data-storage/maps/primitive-value-maps/spatial-bool-hex-map.md
+        - name: IntHexMap
+          href: data-storage/maps/primitive-value-maps/int-hex-map.md
+        - name: SpatialIntHexMap
+          href: data-storage/maps/primitive-value-maps/spatial-int-hex-map.md
+        - name: FloatHexMap
+          href: data-storage/maps/primitive-value-maps/float-hex-map.md
+        - name: SpatialFloatHexMap
+          href: data-storage/maps/primitive-value-maps/spatial-float-hex-map.md
     - name: HexCenterMap
       href: data-storage/maps/hex-center-map.md
     - name: IndexSeptupletMap

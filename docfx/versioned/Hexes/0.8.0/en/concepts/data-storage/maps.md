@@ -9,6 +9,8 @@ For routes with separate entry and exit costs, see [Pathfinding](maps/pathfindin
 For assigning hexes to territories, see [Space Partitioning](maps/space-partitioning.md).
 For the three classes of hexes and the coloring of adjacent cells, see [Chromatization](maps/chromatization.md).
 
+For Boolean masks, integer costs, and floating-point fields, see [Primitive Value Maps](maps/primitive-value-maps.md).
+
 ## Precomputed Maps
 
 Use these maps to reuse values derived from the source grid:
