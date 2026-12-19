@@ -2500,10 +2500,14 @@ $spatial2D15ArticleOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Spatial2D\1.5.0'
 $spatial2D16ArticleOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Spatial2D\1.6.0'
+$spatial2D17ArticleOverrideRoot = Join-Path `
+    $PSScriptRoot 'versioned\Spatial2D\1.7.0'
 $spatial2D14ArticleStageRoot = Join-Path `
     $repositoryRoot '.tmp\docfx-upcoming\Spatial2D-1.4.0'
 $spatial2D15ArticleStageRoot = Join-Path `
     $repositoryRoot '.tmp\docfx-upcoming\Spatial2D-1.5.0'
+$spatial2D16ArticleStageRoot = Join-Path `
+    $repositoryRoot '.tmp\docfx-upcoming\Spatial2D-1.6.0'
 $spatial2D13ArticleStageRoot = Join-Path `
     $repositoryRoot '.tmp\docfx-upcoming\Spatial2D-1.3.0'
 $spatial2DUpcomingArticleOverrideRoot = Join-Path `
@@ -2600,6 +2604,12 @@ New-MergedArticleSource `
     -RepositoryRoot $repositoryRoot `
     -BaseRoot $spatial2D15ArticleStageRoot `
     -OverrideRoot $spatial2D16ArticleOverrideRoot `
+    -StageRoot $spatial2D16ArticleStageRoot
+
+New-MergedArticleSource `
+    -RepositoryRoot $repositoryRoot `
+    -BaseRoot $spatial2D16ArticleStageRoot `
+    -OverrideRoot $spatial2D17ArticleOverrideRoot `
     -StageRoot $spatial2DStableArticleStageRoot
 
 New-MergedArticleSource `
@@ -2662,13 +2672,15 @@ Update-MergedArticleContributionLinks `
         $spatial2D13ArticleOverrideRoot,
         $spatial2D14ArticleOverrideRoot,
         $spatial2D15ArticleOverrideRoot,
-        $spatial2D16ArticleOverrideRoot) `
+        $spatial2D16ArticleOverrideRoot,
+        $spatial2D17ArticleOverrideRoot) `
     -StageRoot $spatial2DUpcomingArticleStageRoot `
     -Library 'Spatial2D' `
     -VersionPath 'upcoming'
 
 Remove-Item -LiteralPath $spatial2DUpcomingArticleStageRoot -Recurse -Force
 Remove-Item -LiteralPath $spatial2DStableArticleStageRoot -Recurse -Force
+Remove-Item -LiteralPath $spatial2D16ArticleStageRoot -Recurse -Force
 Remove-Item -LiteralPath $spatial2D15ArticleStageRoot -Recurse -Force
 Remove-Item -LiteralPath $spatial2D14ArticleStageRoot -Recurse -Force
 Remove-Item -LiteralPath $spatial2D13ArticleStageRoot -Recurse -Force
@@ -2799,7 +2811,7 @@ Add-VersionedLibraryDocumentation `
     -PackageVersion '1.6.0' `
     -TargetVersionPath '1.6.0' `
     -ExpectedPackageHash `
-        '7451959819E60F07AF8819E640B0A0EA4D5A3B9663166A45B4ECD3B1C9756BF5' `
+        '0177C6048A7FDD8B810CECF7082981F4FA51D9C1752685DC65D8EFCB9DB1BE24' `
     -ArticleSourceRoot $spatial2DArticleBaseRoot `
     -InheritedArticleOverrideRoots @(
         $spatial2D11ArticleOverrideRoot,
@@ -2807,6 +2819,26 @@ Add-VersionedLibraryDocumentation `
         $spatial2D13ArticleOverrideRoot,
         $spatial2D14ArticleOverrideRoot,
         $spatial2D15ArticleOverrideRoot)
+
+Add-VersionedLibraryDocumentation `
+    -Library 'Spatial2D' `
+    -RepositoryRoot $repositoryRoot `
+    -Docfx $docfx `
+    -SiteRoot $siteRoot `
+    -VersionAdapterRoot (
+        Join-Path $PSScriptRoot 'versioned\Spatial2D\1.7.0') `
+    -PackageVersion '1.7.0' `
+    -TargetVersionPath '1.7.0' `
+    -ExpectedPackageHash `
+        'C4558A1DFD0E9D720D1241A45D9B15F7D5C4912FF7F7A62EE28F8A3772EE6C8F' `
+    -ArticleSourceRoot $spatial2DArticleBaseRoot `
+    -InheritedArticleOverrideRoots @(
+        $spatial2D11ArticleOverrideRoot,
+        $spatial2D12ArticleOverrideRoot,
+        $spatial2D13ArticleOverrideRoot,
+        $spatial2D14ArticleOverrideRoot,
+        $spatial2D15ArticleOverrideRoot,
+        $spatial2D16ArticleOverrideRoot)
 
 # Stage the base version too, so its shared asset links are rebased just like
 # inherited articles in later versions.
@@ -2955,6 +2987,8 @@ $spatial2D15RussianOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Spatial2D\1.5.0\ru'
 $spatial2D16RussianOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Spatial2D\1.6.0\ru'
+$spatial2D17RussianOverrideRoot = Join-Path `
+    $PSScriptRoot 'versioned\Spatial2D\1.7.0\ru'
 $spatial2DUpcomingRussianOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Spatial2D\upcoming\ru'
 $hexes05RussianSourceRoot = Join-Path `
@@ -3090,6 +3124,38 @@ $russianSourceMappings = @(
     },
     [pscustomobject]@{
         Root = $spatial2DVersionedRussianSourceRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D11RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D12RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D13RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D14RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D15RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D16RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D17RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' '1.7.0'
+    },
+    [pscustomobject]@{
+        Root = $spatial2DVersionedRussianSourceRoot
         OutputPrefix = Join-Path 'Spatial2D' 'upcoming'
     },
     [pscustomobject]@{
@@ -3114,6 +3180,10 @@ $russianSourceMappings = @(
     },
     [pscustomobject]@{
         Root = $spatial2D16RussianOverrideRoot
+        OutputPrefix = Join-Path 'Spatial2D' 'upcoming'
+    },
+    [pscustomobject]@{
+        Root = $spatial2D17RussianOverrideRoot
         OutputPrefix = Join-Path 'Spatial2D' 'upcoming'
     },
     [pscustomobject]@{
@@ -3841,7 +3911,7 @@ Write-Host (
 Add-VersionAliasRedirects `
     -SiteRoot $siteRoot `
     -Library 'Spatial2D' `
-    -CanonicalVersion '1.6.0' `
+    -CanonicalVersion '1.7.0' `
     -Alias 'latest' `
     -SiteBaseUrl $siteBaseUrl
 

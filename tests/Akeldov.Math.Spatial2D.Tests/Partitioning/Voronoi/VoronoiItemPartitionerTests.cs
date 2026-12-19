@@ -117,14 +117,23 @@ public class VoronoiItemPartitionerTests
     }
 
     [Test]
-    public void VoronoiItemPartition_WhenCallerClearsList_ReflectsChangeInItems()
+    public void VoronoiItemPartition_Constructor_RetainsCallerList()
     {
         var items = new List<TestItem> { new TestItem("original", new PointXY(0f, 0f)) };
         var cell = new VoronoiItemPartition<TestItem>(new Site(new PointXY(0f, 0f), 1f), items);
 
+        Assert.That(cell.Items, Is.SameAs(items));
         items.Clear();
-
         Assert.That(cell.Items, Is.Empty);
+    }
+
+    [Test]
+    public void VoronoiItemPartition_WhenItemsAreNull_Throws()
+    {
+        var site = new Site(new PointXY(0f, 0f), 1f);
+
+        var exception = Assert.Throws<ArgumentNullException>(() => new VoronoiItemPartition<TestItem>(site, null!));
+        Assert.That(exception!.ParamName, Is.EqualTo("items"));
     }
 
     [Test]

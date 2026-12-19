@@ -42,8 +42,9 @@ The library is organized around practical 2D geometry workflows.
 - Uniform random sampling of a fixed number of independent points in a rectangle.
 - Weighted Voronoi partitioning for positioned items and bounded regions, with cell centroids and Lloyd relaxation.
 
-### Influence Fields
+### Fields
 
+- Deterministic Perlin noise sampling at individual world-space points with `PerlinNoiseField`.
 - Influence fields for sampling Boolean, integer, and floating-point values from point or curve sources.
 - Source culling and interpolation strategies for local field behavior.
 - Heat map rasterization for floating-point influence fields.

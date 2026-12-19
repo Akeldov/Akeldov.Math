@@ -14,13 +14,10 @@ namespace Akeldov.Math.Spatial2D.Partitioning.Voronoi
         /// Initializes a new Voronoi item partition.
         /// </summary>
         /// <param name="site">The site that owns this partition.</param>
-        /// <param name="items">The caller-owned list of assigned items. Changes to its contents
-        /// are visible through <see cref="Items"/>. The caller must keep its elements non-null.</param>
+        /// <param name="items">The caller-owned list of assigned items. The partition retains
+        /// this list. The caller must keep its elements non-null.</param>
         /// <exception cref="ArgumentNullException">The list is null.</exception>
-        /// <exception cref="ArgumentException">The list contains a null item.</exception>
-#pragma warning disable MA0016 // The partition exposes a live view of this list.
         public VoronoiItemPartition(Site site, IReadOnlyList<TItem> items)
-#pragma warning restore MA0016
         {
             if (items == null)
                 throw new ArgumentNullException(nameof(items));
@@ -35,7 +32,8 @@ namespace Akeldov.Math.Spatial2D.Partitioning.Voronoi
         public Site Site { get; }
 
         /// <summary>
-        /// Gets a live, read-only view of the items in the caller-owned list.
+        /// Gets the original list through a read-only interface. Changes made by the caller
+        /// are visible through this property.
         /// </summary>
         public IReadOnlyList<TItem> Items { get; }
     }
