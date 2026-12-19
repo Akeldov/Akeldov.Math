@@ -95,6 +95,31 @@ namespace Akeldov.Math.Hexes
         public Layout Layout { get; }
 
         /// <summary>
+        /// Checks whether the specified offset-grid coordinates are within the map.
+        /// </summary>
+        /// <param name="index">The zero-based X/Y coordinates of the hex cell.</param>
+        /// <returns><see langword="true"/> if both coordinates are within the map bounds.</returns>
+        public bool Contains(VectorXYInt index) => Contains(index.X, index.Y);
+
+        /// <summary>
+        /// Checks whether the specified flat index is within the map.
+        /// </summary>
+        /// <param name="index">The zero-based row-major index of the hex cell.</param>
+        /// <returns><see langword="true"/> if <c>0 &lt;= index &lt; Count</c>.</returns>
+        public bool Contains(int index) => (uint)index < (uint)Count;
+
+        /// <summary>
+        /// Checks whether the specified offset-grid coordinates are within the map.
+        /// </summary>
+        /// <param name="x">The zero-based column of the hex cell.</param>
+        /// <param name="y">The zero-based row of the hex cell.</param>
+        /// <returns>
+        /// <see langword="true"/> if <c>0 &lt;= x &lt; Resolution.X</c> and <c>0 &lt;= y &lt; Resolution.Y</c>.
+        /// </returns>
+        public bool Contains(int x, int y) =>
+            (uint)x < (uint)Resolution.X && (uint)y < (uint)Resolution.Y;
+
+        /// <summary>
         /// Indicates whether this topology has the same dimensions and layout as another topology.
         /// </summary>
         /// <param name="other">The topology to compare with this topology.</param>

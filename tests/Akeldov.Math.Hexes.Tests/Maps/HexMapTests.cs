@@ -69,6 +69,49 @@ public class HexMapTests
         Assert.That(topology.Count, Is.EqualTo(6));
     }
 
+    [TestCase(0, 0, true)]
+    [TestCase(2, 1, true)]
+    [TestCase(-1, 1, false)]
+    [TestCase(0, -1, false)]
+    [TestCase(3, 0, false)]
+    [TestCase(0, 2, false)]
+    public void HexMapTopology_Contains_ChecksBothCoordinates(int x, int y, bool expected)
+    {
+        var topology = new HexMapTopology(3, 2, Layout.OddQ);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(topology.Contains(x, y), Is.EqualTo(expected));
+            Assert.That(topology.Contains(new VectorXYInt(x, y)), Is.EqualTo(expected));
+        });
+    }
+
+    [TestCase(-1, false)]
+    [TestCase(0, true)]
+    [TestCase(5, true)]
+    [TestCase(6, false)]
+    public void HexMapTopology_Contains_ChecksFlatIndex(int index, bool expected)
+    {
+        var topology = new HexMapTopology(3, 2, Layout.EvenR);
+
+        Assert.That(topology.Contains(index), Is.EqualTo(expected));
+    }
+
+    [TestCase(0, 2)]
+    [TestCase(3, 0)]
+    [TestCase(0, 0)]
+    public void HexMapTopology_Contains_WhenMapIsEmpty_ReturnsFalse(int width, int height)
+    {
+        var topology = new HexMapTopology(width, height, Layout.OddR);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(topology.Contains(0), Is.False);
+            Assert.That(topology.Contains(0, 0), Is.False);
+            Assert.That(topology.Contains(new VectorXYInt(0, 0)), Is.False);
+        });
+    }
+
     [Test]
     public void Indexer_UsesTopologyWidthForFlatIndex()
     {
