@@ -17,6 +17,7 @@ The library is organized around practical hex-grid workflows.
 ### Topology and Maps
 
 - Rectangular map topology with edge, vertex, pair, triplet, and six-neighbor adjacency helpers.
+- Bounds checks for offset coordinates and flat indexes with `HexMapTopology.Contains`.
 - Mutable `HexMap<T>` and geometry-aware `SpatialHexMap<T>` value storage.
 - Versioned binary stream and file serialization for Boolean, integer, and floating-point maps, including spatial geometry and exact floating-point bits.
 - Dedicated Boolean, integer, and floating-point maps in topology-only and geometry-preserving spatial variants, with independent copy methods and constant-time shared-storage spatial conversions.

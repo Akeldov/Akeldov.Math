@@ -79,6 +79,9 @@ Akeldov.Math.Hexes.HexMapGeometryExtensions
 Akeldov.Math.Hexes.HexMapGeometryPerlinNoiseExtensions
 Akeldov.Math.Hexes.HexMapSextupletSamplingExtensions
 Akeldov.Math.Hexes.HexMapTopology
+Akeldov.Math.Hexes.HexMapTopology.Contains(Akeldov.Math.Spatial2D.VectorXYInt index) -> bool
+Akeldov.Math.Hexes.HexMapTopology.Contains(int index) -> bool
+Akeldov.Math.Hexes.HexMapTopology.Contains(int x, int y) -> bool
 Akeldov.Math.Hexes.HexMapTopology.Count.get -> int
 Akeldov.Math.Hexes.HexMapTopology.Deconstruct(out int width, out int height, out Akeldov.Math.Hexes.Layout layout) -> void
 Akeldov.Math.Hexes.HexMapTopology.Equals(Akeldov.Math.Hexes.HexMapTopology other) -> bool
@@ -986,6 +989,9 @@ static Akeldov.Math.Hexes.Partitioning.Voronoi.HexCenterMapExtensions.PartitionB
 static Akeldov.Math.Hexes.Partitioning.Voronoi.HexCenterMapExtensions.PartitionByVoronoi(this Akeldov.Math.Hexes.Geometry.HexCenterMap! hexCenters, Akeldov.Math.Hexes.IHexMap<int?>! regionsMask, System.Collections.Generic.IReadOnlyList<Akeldov.Math.Spatial2D.Partitioning.Voronoi.Site>! sites, Akeldov.Math.Hexes.Partitioning.Voronoi.VoronoiHexPartitionParameters? parameters = null) -> Akeldov.Math.Hexes.Partitioning.Voronoi.PartialVoronoiHexPartitionMap!
 static Akeldov.Math.Hexes.Partitioning.Voronoi.PartialVoronoiHexPartitionMap.implicit operator Akeldov.Math.Hexes.SpatialHexMap<int?>?(Akeldov.Math.Hexes.Partitioning.Voronoi.PartialVoronoiHexPartitionMap? map) -> Akeldov.Math.Hexes.SpatialHexMap<int?>?
 static Akeldov.Math.Hexes.Pathfinding.HexTransferCostMapExtensions.FindShortestPath(this Akeldov.Math.Hexes.Pathfinding.HexTransferCostMap! costs, Akeldov.Math.Spatial2D.VectorXYInt from, Akeldov.Math.Spatial2D.VectorXYInt to) -> Akeldov.Math.Hexes.Pathfinding.HexPath?
+static Akeldov.Math.Hexes.Pathfinding.HexTransferCostMapExtensions.GetReachableArea(this Akeldov.Math.Hexes.Pathfinding.HexTransferCostMap! costs, Akeldov.Math.Spatial2D.VectorXYInt start, float budget) -> Akeldov.Math.Hexes.BoolHexMap!
+static Akeldov.Math.Hexes.Pathfinding.HexTransferCostMapExtensions.GetReachableAreaByEntryCost(this Akeldov.Math.Hexes.IHexMap<float>! entryCosts, Akeldov.Math.Spatial2D.VectorXYInt start, float budget) -> Akeldov.Math.Hexes.BoolHexMap!
+static Akeldov.Math.Hexes.Pathfinding.HexTransferCostMapExtensions.GetReachableAreaByExitCost(this Akeldov.Math.Hexes.IHexMap<float>! exitCosts, Akeldov.Math.Spatial2D.VectorXYInt start, float budget) -> Akeldov.Math.Hexes.BoolHexMap!
 static Akeldov.Math.Hexes.Rectangles.HexOrientedRectangle.CreateFromBottomLeftPoint(Akeldov.Math.Spatial2D.PointXY bottomLeftPoint, Akeldov.Math.Spatial2D.VectorXY size, Akeldov.Math.Hexes.SixfoldAngle rotation) -> Akeldov.Math.Hexes.Rectangles.HexOrientedRectangle
 static Akeldov.Math.Hexes.SixfoldAngleExtensions.Add120(this Akeldov.Math.Hexes.SixfoldAngle angle) -> Akeldov.Math.Hexes.SixfoldAngle
 static Akeldov.Math.Hexes.SixfoldAngleExtensions.Add180(this Akeldov.Math.Hexes.SixfoldAngle angle) -> Akeldov.Math.Hexes.SixfoldAngle

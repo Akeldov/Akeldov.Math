@@ -10,6 +10,7 @@ permissions:
   contents: read
 
 env:
+  DOTNET_CLI_UI_LANGUAGE: en-US
   PROJECT_PATH: src/Akeldov.Math.Hexes/Akeldov.Math.Hexes.csproj
   TEST_PROJECT_PATH: tests/Akeldov.Math.Hexes.Tests/Akeldov.Math.Hexes.Tests.csproj
   TEST_ASSEMBLY_PATH: tests/Akeldov.Math.Hexes.Tests/bin/Debug/net6.0/Akeldov.Math.Hexes.Tests.dll
@@ -24,6 +25,9 @@ jobs:
     environment: nuget.org
 
     steps:
+      - name: Preserve committed line endings for package verification
+        run: git config --global core.autocrlf false
+
       - name: Checkout
         uses: actions/checkout@v4
         with:
@@ -120,6 +124,7 @@ jobs:
           "package_version=$packageVersion" >> $env:GITHUB_OUTPUT
           "PACKAGE_VERSION=$packageVersion" >> $env:GITHUB_ENV
 
+      # Keep the tag commit out of the PDB checksum embedded in the candidate DLLs.
       - name: Build package
         shell: pwsh
         run: >
@@ -129,6 +134,7 @@ jobs:
           --disable-build-servers
           /p:PackageVersion=$env:PACKAGE_VERSION
           /p:ContinuousIntegrationBuild=true
+          /p:EnableSourceLink=false
           /p:IncludeSourceRevisionInInformationalVersion=false
           /maxcpucount:1
 
@@ -140,6 +146,8 @@ jobs:
           --no-build
           --output $env:PACKAGE_OUTPUT_PATH
           /p:PackageVersion=$env:PACKAGE_VERSION
+          /p:EnablePackageValidation=true
+          "/p:PackageValidationBaselinePath=$env:GITHUB_WORKSPACE/docfx/versioned/Hexes/0.10.0/source/Akeldov.Math.Hexes.0.10.0.nupkg"
           /p:ContinuousIntegrationBuild=true
           /p:IncludeSourceRevisionInInformationalVersion=false
 

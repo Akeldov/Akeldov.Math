@@ -2524,8 +2524,12 @@ $hexesArticleBaseRoot = Join-Path `
     $PSScriptRoot 'versioned\Hexes\0.5.0'
 $hexesUpcomingArticleOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Hexes\upcoming'
+$hexes011ArticleStageRoot = Join-Path `
+    $repositoryRoot '.tmp\docfx-upcoming\Hexes-0.11.0'
 $hexes010ArticleStageRoot = Join-Path `
     $repositoryRoot '.tmp\docfx-upcoming\Hexes-0.10.0'
+$hexes011ArticleOverrideRoot = Join-Path `
+    $PSScriptRoot 'versioned\Hexes\0.11.0'
 $hexes010ArticleOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Hexes\0.10.0'
 $hexes09ArticleStageRoot = Join-Path `
@@ -2651,6 +2655,12 @@ New-MergedArticleSource `
 New-MergedArticleSource `
     -RepositoryRoot $repositoryRoot `
     -BaseRoot $hexes010ArticleStageRoot `
+    -OverrideRoot $hexes011ArticleOverrideRoot `
+    -StageRoot $hexes011ArticleStageRoot
+
+New-MergedArticleSource `
+    -RepositoryRoot $repositoryRoot `
+    -BaseRoot $hexes011ArticleStageRoot `
     -OverrideRoot $hexesUpcomingArticleOverrideRoot `
     -StageRoot $hexesUpcomingArticleStageRoot
 
@@ -2697,12 +2707,14 @@ Update-MergedArticleContributionLinks `
         $hexes07ArticleOverrideRoot,
         $hexes08ArticleOverrideRoot,
         $hexes09ArticleOverrideRoot,
-        $hexes010ArticleOverrideRoot) `
+        $hexes010ArticleOverrideRoot,
+        $hexes011ArticleOverrideRoot) `
     -StageRoot $hexesUpcomingArticleStageRoot `
     -Library 'Hexes' `
     -VersionPath 'upcoming'
 
 Remove-Item -LiteralPath $hexesUpcomingArticleStageRoot -Recurse -Force
+Remove-Item -LiteralPath $hexes011ArticleStageRoot -Recurse -Force
 Remove-Item -LiteralPath $hexes010ArticleStageRoot -Recurse -Force
 Remove-Item -LiteralPath $hexes09ArticleStageRoot -Recurse -Force
 Remove-Item -LiteralPath $hexes08ArticleStageRoot -Recurse -Force
@@ -2970,6 +2982,31 @@ Add-VersionedLibraryDocumentation `
         $hexes08ArticleOverrideRoot,
         $hexes09ArticleOverrideRoot)
 
+Add-VersionedLibraryDocumentation `
+    -Library 'Hexes' `
+    -RepositoryRoot $repositoryRoot `
+    -Docfx $docfx `
+    -SiteRoot $siteRoot `
+    -VersionAdapterRoot (
+        Join-Path $PSScriptRoot 'versioned\Hexes\0.11.0') `
+    -PackageVersion '0.11.0' `
+    -TargetVersionPath '0.11.0' `
+    -ExpectedPackageHash `
+        '36F78549949C72A645A993DBF36F9F3209F69E2F82B6A29BC672C0241AF0E8E0' `
+    -ReferencePackagePath (
+        Join-Path $PSScriptRoot `
+            'versioned\Spatial2D\1.1.0\source\Akeldov.Math.Spatial2D.1.1.0.nupkg') `
+    -ExpectedReferencePackageHash `
+        '958EA64F5ED02FA990268FB8D8880183AE53B0D267B795DF93A6D803882F96DD' `
+    -ReferenceAssemblyName 'Akeldov.Math.Spatial2D' `
+    -ArticleSourceRoot $hexesArticleBaseRoot `
+    -InheritedArticleOverrideRoots @(
+        $hexes06ArticleOverrideRoot,
+        $hexes07ArticleOverrideRoot,
+        $hexes08ArticleOverrideRoot,
+        $hexes09ArticleOverrideRoot,
+        $hexes010ArticleOverrideRoot)
+
 $englishRoot = Join-Path $siteRoot 'en'
 $russianRoot = Join-Path $siteRoot 'ru'
 $russianSourceRoot = Join-Path $PSScriptRoot 'ru'
@@ -2993,6 +3030,8 @@ $spatial2DUpcomingRussianOverrideRoot = Join-Path `
     $PSScriptRoot 'versioned\Spatial2D\upcoming\ru'
 $hexes05RussianSourceRoot = Join-Path `
     $PSScriptRoot 'versioned\Hexes\0.5.0\ru'
+$hexes011RussianSourceRoot = Join-Path `
+    $PSScriptRoot 'versioned\Hexes\0.11.0\ru'
 $hexes010RussianSourceRoot = Join-Path `
     $PSScriptRoot 'versioned\Hexes\0.10.0\ru'
 $hexes09RussianSourceRoot = Join-Path `
@@ -3277,6 +3316,34 @@ $russianSourceMappings = @(
     },
     [pscustomobject]@{
         Root = $hexes05RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' '0.11.0'
+    },
+    [pscustomobject]@{
+        Root = $hexes06RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' '0.11.0'
+    },
+    [pscustomobject]@{
+        Root = $hexes07RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' '0.11.0'
+    },
+    [pscustomobject]@{
+        Root = $hexes08RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' '0.11.0'
+    },
+    [pscustomobject]@{
+        Root = $hexes09RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' '0.11.0'
+    },
+    [pscustomobject]@{
+        Root = $hexes010RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' '0.11.0'
+    },
+    [pscustomobject]@{
+        Root = $hexes011RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' '0.11.0'
+    },
+    [pscustomobject]@{
+        Root = $hexes05RussianSourceRoot
         OutputPrefix = Join-Path 'Hexes' 'upcoming'
     },
     [pscustomobject]@{
@@ -3297,6 +3364,10 @@ $russianSourceMappings = @(
     },
     [pscustomobject]@{
         Root = $hexes010RussianSourceRoot
+        OutputPrefix = Join-Path 'Hexes' 'upcoming'
+    },
+    [pscustomobject]@{
+        Root = $hexes011RussianSourceRoot
         OutputPrefix = Join-Path 'Hexes' 'upcoming'
     },
     [pscustomobject]@{
@@ -3918,7 +3989,7 @@ Add-VersionAliasRedirects `
 Add-VersionAliasRedirects `
     -SiteRoot $siteRoot `
     -Library 'Hexes' `
-    -CanonicalVersion '0.10.0' `
+    -CanonicalVersion '0.11.0' `
     -Alias 'latest' `
     -SiteBaseUrl $siteBaseUrl
 

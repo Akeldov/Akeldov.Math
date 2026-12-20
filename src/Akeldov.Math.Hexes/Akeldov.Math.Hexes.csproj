@@ -7,11 +7,11 @@
 		<Nullable>enable</Nullable>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 		<PackageId>Akeldov.Math.Hexes</PackageId>
-		<Version>0.10.0</Version>
+		<Version>0.11.0</Version>
 		<Authors>Stanislav Akeldov</Authors>
 		<Copyright>Copyright (c) 2025 Stanislav Akeldov</Copyright>
 		<Description>Hex-grid geometry, axial coordinates, topology, pathfinding, rasterization, chromatization, polyhex contours, Voronoi and Perlin-noise partitioning, and Cellular Potts diffusion.</Description>
-		<PackageReleaseNotes>Added SpatialHexPartitionMap and SpatialPartialHexPartitionMap, geometry-preserving SplitDisconnectedCells and Cellular Potts extensions, covariant IHexMap, and configurable outward polyhex region offsets via ToOffsetRegion. Breaking changes: full Voronoi partitions now return SpatialHexPartitionMap&lt;VoronoiHexPartitionCell&gt;; Perlin partitions now return SpatialHexPartitionMap&lt;HexPartitionCell&gt; or SpatialPartialHexPartitionMap&lt;HexPartitionCell&gt;. Removed VoronoiHexPartitionMap, PerlinNoiseHexPartitionMap, and PartialPerlinNoiseHexPartitionMap. Rebuild consumers and migrate explicit result types and removed full-Voronoi convenience members. Targets remain netstandard2.1 and net6.0; the minimum Spatial2D dependency remains 1.1.0.</PackageReleaseNotes>
+		<PackageReleaseNotes>Use HexMapTopology.Contains to check offset coordinates or a flat index. GetReachableArea returns a Boolean map of cells reachable within a movement budget using entry and exit costs. Use GetReachableAreaByEntryCost or GetReachableAreaByExitCost with a single cost map. The minimum Spatial2D version remains 1.1.0.</PackageReleaseNotes>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageTags>math;geometry;hex;hex-grid;vectors;topology;pathfinding;rasterization;voronoi;polyhex</PackageTags>
